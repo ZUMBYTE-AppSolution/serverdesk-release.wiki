@@ -1,0 +1,34 @@
+# Updates, Kanäle und Rollback
+
+ServerDesk verwendet ausschließlich GitHub Releases aus dem öffentlichen Repository `ZUMBYTE-AppSolution/serverdesk-release` und Velopack. Die Veröffentlichung wird lokal erstellt und geprüft. Im öffentlichen Repository liegen README, Lizenz und fertige Downloads; der Quellcode bleibt privat.
+
+**Wechsel von Beta 6 oder älter:** einmalig den neuen Installer aus [GitHub Releases](https://github.com/ZUMBYTE-AppSolution/serverdesk-release/releases) installieren. Die alte App verweist noch auf das inzwischen private Quellcode-Repository. Ab Beta 7 beziehen Versionsprüfung, Changelog, Paketdownload, Release-/Beta-Kanal und Rollback ihre Daten aus dem neuen Repository.
+
+## Kanäle
+
+| Auswahl | Veröffentlichungen | Feed |
+| --- | --- | --- |
+| Release | Stabile Versionen ohne Vorabversionssuffix | `releases.win-release.json` |
+| Beta | Als Prerelease veröffentlichte Vorabversionen | `releases.win-beta.json` |
+
+Eine Beta verwendet standardmäßig Beta. Unter **Updates & Versionen** lässt sich die Auswahl ändern. Enthält ein Kanal keine Veröffentlichung, zeigt die App dies an; sie installiert nicht automatisch etwas aus dem anderen Kanal. Versionen werden semantisch geordnet: `beta.10` folgt auf `beta.2`.
+
+## Prüfen und installieren
+
+Beim Start prüfen und benachrichtigen oder nur manuell prüfen. Bei einer neuen Version zeigt die App deren Changelog. **Diese Version installieren** lädt erst nach einer eigenen Bestätigung. Die aktuelle Ausgabe muss über den Installer installiert sein; portable Pakete verwenden einen manuellen Austausch.
+
+Der Feed wird aus genau dem ausgewählten Release-Tag gelesen. App-ID, Version, Kanal, Paketname, Dateigröße und SHA256 müssen passen. Soweit GitHub einen eigenen SHA256-Digest liefert, wird er ebenfalls verglichen. Das Paket stammt aus dem offiziellen Repository. Es handelt sich trotzdem um derzeit unsignierte Binärdateien; Prüfsummen sind keine unabhängige Herausgebersignatur.
+
+Nach erfolgreichem Download und Prüfung werden ungespeicherte Editoren abgefragt und die Konfiguration in `UpdateBackups/<Zeit>-<Version>` gesichert. Offene Bearbeitungen und laufende Dateiaktionen werden in allen vollständigen App-Fenstern geprüft. Erst dann beendet sich die App und der Updater setzt das Paket ein. Remotesitzungen werden dabei getrennt. Nach dem Versionswechsel erscheint das mitgelieferte Changelog einmal.
+
+## Rückkehr zu einer älteren Version
+
+Im Versionsverlauf eine veröffentlichte Version des ausgewählten Kanals wählen, deren Changelog prüfen und installieren. Ein vollständiges Paket muss noch verfügbar sein. Die App lädt das Paket aus dessen ursprünglichem Release; ein aktueller Feed wird nicht fälschlich für eine ältere Version verwendet.
+
+Ein Rollback setzt Programmdateien zurück. Es stellt weder persönliche Dateien noch Serverzustände, Arbeitsbereiche oder Tresorinhalte aus einem historischen Stand wieder her. Für alte Versionen ist die Kompatibilität mit späteren Datenformaten gesondert zu prüfen. Beta 6 führt das neue Masterkey-/Speicherformat pro Arbeitsbereich ein. Beta 7 ergänzt die verschlüsselte Sicherheitsrichtlinie und App-PIN. Nach der Speicherung im neuen Format verhindert der integrierte Updater einen Rückwechsel auf Versionen vor Beta 7. Alte Programmversionen dürfen diesen Datenordner nicht bearbeiten.
+
+Nach einem Rollback unterdrückt die App den Hinweis auf die gerade übersprungene neuere Version. **Updatehinweise wieder aktivieren** hebt dies auf. Eine noch spätere Version kann wieder angeboten werden.
+
+## Fehler und Wiederherstellung
+
+GitHub-Anfragelimits, fehlende Assets oder abweichende Prüfsummen verhindern die Installation und erscheinen als Meldung. Ohne vollständigen Download findet keine geplante Anwendung durch ServerDesk statt. Bei einem beschädigten installierten Paket den gewünschten offiziellen Installer erneut verwenden. Die Konfigurationssicherung wird nicht ungefragt über die aktuelle Konfiguration kopiert. `update-history.log` nennt Versionswechsel und Sicherungspfad, keine Zugangspasswörter.

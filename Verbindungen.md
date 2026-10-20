@@ -1,0 +1,44 @@
+# Verbindungsprofile und Protokolle
+
+Die Statuspunkte erscheinen als kleine Lampen mit dezentem Glow: Grün bedeutet verbunden, Gelb verbindet oder meldet einen Fehler; getrennte Verbindungen bleiben grau. Der Tooltip zeigt den Zustand im Detail.
+
+## Kontextmenüs der Seitenleiste
+
+Rechtsklick auf eine Verbindung: verbinden/öffnen, trennen, in neuem Fenster öffnen, bearbeiten, als Favorit merken, Favoritenfarbe wählen oder löschen. Rechtsklick auf einen Host: **Alle verbinden …**, **Alle trennen**, eine einzelne Verbindung über das Untermenü bearbeiten, alle als Favoriten merken oder die Gruppe löschen. Löschen erfordert Masterpasswort-Freigabe und Bestätigung; zugehörige Sitzungen werden beendet. Es werden keine Serverdateien gelöscht. Cloud- und Netzwerkspeicher bleiben immer im Bereich **Speicher**.
+
+Unter **Server & Computer** ein Profil anlegen. Name, Protokoll, Host, Port, Benutzer, Startverzeichnis und Gruppe eintragen. Ein zuvor im Tresor angelegter Zugang kann zugewiesen werden. Gruppen dienen zur Organisation und Filterung; sie sind keine Betriebssystem-Benutzergruppen.
+
+Die Übersicht bietet Suche sowie Systemdetails. **Dateien öffnen** oder **Sitzung öffnen** erstellt den passenden Tab. Ein vorhandener Tab desselben Profils wird wieder aktiviert. Das Entfernen eines Profils entfernt dessen Konfiguration, keine Serverdateien. Ein Tab eines entfernten Profils meldet den fehlenden Bezug und wird nicht als lokaler Pfad behandelt.
+
+Cloudspeicher und Netzlaufwerke werden unter **Speicher → Netzwerk & Cloud** verwaltet. WebDAV und SMB sind immer dort eingeordnet; SFTP/FTP/FTPS lassen sich bei Bedarf im Profil dem Bereich **Speicher** zuweisen. Sie erscheinen dann nicht in der Serverliste oder den Hostgruppen unter **Verbindungen**. Siehe [Cloud und Netzwerk](Cloud-und-Netzwerk).
+
+| Protokoll | Üblicher Port | Verhalten |
+| --- | --- | --- |
+| SFTP | 22 | Dateioperationen und Unix-Rechte über SSH |
+| SSH | 22 | Interaktive Shell mit PTY und ANSI-Terminal |
+| FTP | 21 | Unverschlüsselte Dateiübertragung |
+| FTPS | 21 | Explizites TLS mit Zertifikatsprüfung |
+| SMB | 445 | Systemfreigaben/UNC und Betriebssystem-Anmeldung |
+| WebDAV | 443 | HTTPS-Verzeichnisse und Dateiübertragung |
+| RDP | 3389 | Eingebettetes Microsoft-RDP unter Windows |
+| VNC | 5900 | Eingebettete RFB-Sitzung |
+
+Ports können abweichen. Bei SMB den tatsächlichen UNC-Pfad verwenden, zum Beispiel `\\nas\daten`. WebDAV benötigt die korrekte HTTPS-Endpunktadresse des Anbieters; Nextcloud kann einen benutzerspezifischen DAV-Pfad und ein App-Passwort verlangen.
+
+## Vertrauen und Anmeldung
+
+SSH/SFTP zeigen beim ersten Kontakt den Hostschlüssel-Fingerabdruck. Diesen über einen unabhängigen Kanal mit dem Administrator vergleichen. Gespeicherte Schlüssel werden bei weiteren Verbindungen geprüft; ein geänderter Schlüssel benötigt eine bewusste Entscheidung. TLS-Zertifikatsfehler bei FTPS/WebDAV werden nicht pauschal umgangen.
+
+RDP/VNC können ein Passwort für die aktuelle Sitzung abfragen, falls kein gespeicherter Zugang vorliegt. Diese Sitzungseingabe wird nicht als neues Tresorprofil gespeichert. RDP-Domäne und Remote-Zwischenablage gehören zum Profil. Die Zwischenablagefreigabe ist standardmäßig aus.
+
+SSH öffnet eine dauerhafte Shell mit `xterm-256color`, PTY, ANSI-Farben, Eingaben, Scrollback und Größenanpassung. Der Tab lässt sich abkoppeln und wieder andocken. Die App hebt die Rechte des angemeldeten Benutzers nicht an. Siehe [Terminal und Transfers](Terminal-und-Transfers).
+
+## Statusanzeigen
+
+Die Seitenleiste gruppiert Profile desselben Hosts aufklappbar; darunter stehen die Protokolle. Bei mehreren Profilen desselben Protokolls erscheint zusätzlich der Profilname. Auf- und Zuklappen bleibt gespeichert. Groß-/Kleinschreibung, Port und URL-/UNC-Schreibweise werden für die Gruppierung normalisiert. DNS-Aliase und IP-Adressen werden nicht automatisch als derselbe Host zusammengeführt.
+
+Der Status erscheint rechtsbündig und vertikal mittig in Seitenleiste, Systemliste und Sitzungswerkzeugleiste: grau für getrennt, gelb während des Verbindungsaufbaus oder bei Fehlern, grün bei erfolgreicher Verbindung. Die Tabköpfe bleiben ohne Statuspunkt. Ein Host ist grün, sobald mindestens ein zugehöriges Profil verbunden ist; die Untereinträge zeigen den einzelnen Zustand. Ein gespeichertes Profil oder aktivierter Autostart zählt noch nicht als verbunden. Im Explorer wird **Verbinden** nach einer erfolgreichen Dateiverbindung durch **Verbunden** und eine Aktion zum Trennen ersetzt.
+
+SFTP und FTP werden anhand des tatsächlichen Clients geprüft; RDP/VNC und SSH melden ihren Sitzungszustand. Bei WebDAV und SMB bedeutet grün eine erfolgreiche Dateioperation beziehungsweise erreichbare Freigabe. Spätere Fehler werden beim nächsten Zugriff sichtbar. Es handelt sich nicht um eine allgemeine Ping- oder Verfügbarkeitsüberwachung aller gespeicherten Hosts.
+
+Weiter: [LAN-/WLAN-Suche](Netzwerksuche) · [Zugangstresor](Zugangstresor) · [Remote Desktop](Remote-Desktop) · [SFTP-Rechte](SFTP-Rechte)
