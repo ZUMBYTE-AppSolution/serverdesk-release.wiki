@@ -6,6 +6,8 @@ Jeder Dateibereich besitzt eigene Tabs, Pfad-Breadcrumbs, eine Verzeichnissuche 
 
 Breadcrumbs öffnen übergeordnete Verzeichnisse. `Alt+D`, `Strg+L` oder `F4` wechselt zur direkten Pfadeingabe. Mit Enter navigieren, mit Escape zur Breadcrumb-Anzeige zurückkehren. Über den Stern lässt sich der aktuelle Ort als Favorit merken. Rechtsklick auf einen Favoriten erlaubt Umbenennen und eine frei gewählte Hex-Farbe, zum Beispiel `#8BAEE0`.
 
+**Favoriten**, **Verbindungen**, **Speicher** und **Extra Fenster** lassen sich über ihre Überschrift unabhängig einklappen. Die Auswahl bleibt nach einem Neustart erhalten. Standardfavoriten über **Aus Favoriten entfernen** dauerhaft löschen, auch alle Einträge. Ordner oder Verknüpfungen vom PC beziehungsweise aus einer Dateiliste auf die Favoritenüberschrift oder den Bereich ziehen. Dabei wird ein Verweis angelegt; die Quelle bleibt erhalten. Serverfavoriten bleiben ihrem Arbeitsbereich und Verbindungsprofil zugeordnet. Windows-Ordnerverknüpfungen werden auf ihr Ziel aufgelöst.
+
 ## Kopieren, Ausschneiden und Einfügen
 
 Dateien oder Ordner markieren und `Strg+C` bzw. `Strg+X` verwenden. Anschließend den Zielbereich aktivieren und `Strg+V` drücken. Dieselben Aktionen stehen im Kontextmenü. `Strg+A` markiert alle angezeigten Elemente. Mehrfachauswahl erfolgt wie bei üblichen Dateilisten.

@@ -26,6 +26,8 @@ Befehle laufen mit den Rechten deines Windows-Kontos. Nach dem Schließen der Ap
 
 ## SSH-Terminal
 
+Ab Beta 8 senden linkes und rechtes Shift im Windows-Konsolenmodus reine Modifier-Ereignisse ohne Text. Die Taste allein darf kein `@` einfügen. Großschreibung und AltGr-Zeichen werden über die zugehörige Zeichentaste verarbeitet. Die Korrektur wurde mit tatsächlichen Tastaturereignissen und PowerShell-Eingabe geprüft.
+
 Ein **SSH-Verbindungsprofil** öffnet einen eigenen Verbindungstab. ServerDesk prüft den SSH-Hostschlüssel und verwendet die zugeordneten Zugangsdaten aus dem Tresor. Die Shell läuft dauerhaft über eine PTY mit `xterm-256color`; Terminalgrößen werden an den Server übertragen. Auch interaktive Eingaben und Steuerzeichen werden weitergereicht. Der Server muss Shell-/PTY-Zugriff erlauben; ein auf SFTP beschränktes Konto reicht dafür nicht aus.
 
 SSH-Tabs lassen sich wie Datei- und Remote-Desktop-Tabs abkoppeln und wieder andocken. Die laufende Sitzung bleibt erhalten. Beim Schließen des Tabs oder der App wird die SSH-Verbindung beendet. Eine separate SFTP-Verbindung desselben Hosts bleibt beim Schließen des SSH-Tabs bestehen. Das Schließen eines Zusatzfensters dockt den Tab wieder an und beendet ihn nicht. Eine getrennte Sitzung startet über **Verbinden** neu; Programme werden dabei nicht automatisch wiederhergestellt. Komplexe Vollbildprogramme können zusätzliche oder abweichende Terminalfunktionen verlangen.

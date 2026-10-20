@@ -9,3 +9,5 @@ Die vollständigen Bedingungen stehen in der [Lizenz](https://github.com/ZUMBYTE
 Offizielle Pakete werden ausschließlich lokal erstellt. Vor einer Veröffentlichung werden Dateioperationen, Oberfläche, Tresormigration, Sicherheitsabläufe und Remotesitzungen in isolierten Prüfprofilen geprüft. Veröffentlichte Pakete besitzen SHA256-Prüfsummen. Eine erfolgreiche Paketprüfung ersetzt keinen Nachweis für jede beliebige Serverkonfiguration oder ein noch nicht geprüftes Betriebssystem.
 
 Weiter: [Installation](Installation) · [Daten und Sicherheit](Daten-und-Sicherheit) · [Beta-Grenzen](Beta-Grenzen)
+
+[Lizenzen & Komponenten direkt in der App ansehen](Lizenzen).

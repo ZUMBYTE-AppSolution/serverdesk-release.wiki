@@ -21,3 +21,4 @@
 - [Fehlerbehebung](Fehlerbehebung)
 - [Beta-Grenzen](Beta-Grenzen)
 - [Transparenz und Lizenz](Entwicklung)
+- [Lizenzen in der App](Lizenzen)

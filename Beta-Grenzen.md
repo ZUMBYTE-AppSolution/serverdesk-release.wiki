@@ -14,7 +14,7 @@ Diese Liste grenzt vorhandene Funktionen von geplanten Erweiterungen ab. Sie ist
 | Transfers | Reale Fortschritts-/Byteanzeigen; noch kein Pausieren/Fortsetzen oder Wiederaufnahme abgebrochener Transfers |
 | Dateidrops | Native API und interne Übertragung; vollständiger Desktop-Rundweg nicht mit allen Anwendungen geprüft |
 | Archive | Lokal ZIP/TAR/TAR.GZ/GZ; kein RAR/7z, keine verschlüsselten Archive |
-| Cloud | Lokale Sync-Ordner/iCloud und HTTPS-WebDAV; kein eigenes OAuth/S3 |
+| Cloud | Direkte rclone-Konten für OneDrive/Google Drive/Dropbox und iCloud mit 2FA; Nextcloud Browser-Login V2 und HTTPS-WebDAV; externe Kontoanmeldungen noch nicht praktisch geprüft, kein S3 |
 | SMB | Betriebssystemfreigaben und Systemanmeldung; keine separate SMB-Anmeldung durch den Tresor |
 | Editor | Eigenes Fenster mit Dateitabs, Schriftwahl, Encoding, Regex, Faltung, Vergleich, Dateiüberwachung und begrenzter lokaler Dateisuche; Parserabdeckung je Sprache unterschiedlich, keine Makros und keine vollständige IDE |
 | Rechte | SFTP, serverabhängig; keine vollständige Windows-ACL-Verwaltung |

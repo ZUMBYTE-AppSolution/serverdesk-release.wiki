@@ -35,3 +35,5 @@ ServerDesk ist ein nativer Dateimanager mit zwei Bereichen, Arbeitsbereichen, Ve
 
 **Zumbyte - AppSolution | [www.zumbyte.de](https://www.zumbyte.de/)**  
 © 2026 Zumbyte - AppSolution · [Support](https://www.zumbyte.de/support/) · [Datenschutz](https://www.zumbyte.de/datenschutz/) · [Impressum](https://www.zumbyte.de/impressum/)
+
+[Lizenzen & Komponenten direkt in der App ansehen](Lizenzen).

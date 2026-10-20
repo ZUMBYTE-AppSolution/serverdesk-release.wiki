@@ -1,33 +1,41 @@
 # Netzlaufwerke und Cloudspeicher
 
-ServerDesk kann lokale und entfernte Speicher nebeneinander anzeigen. Eine Cloudkarte bedeutet dabei nicht automatisch eine direkte API-Anmeldung beim Anbieter.
+Unter **Speicher → Netzwerk & Cloud** direkte Konten verbinden oder lokale Sync-Ordner öffnen. Alle Cloudprofile bleiben ausschließlich unter **Speicher**. WebDAV und SMB werden automatisch zugeordnet; bei SFTP/FTP/FTPS im Profil **Speicher · Cloud / Netzlaufwerk** wählen.
 
-## Einordnung in der Seitenleiste
+## OneDrive, Google Drive und Dropbox
 
-Cloudspeicher gehören immer unter **Speicher**. WebDAV/Nextcloud und SMB-Netzlaufwerke werden dort automatisch angezeigt, auch wenn das Profil bereits vor Beta 5 angelegt wurde. Sie erscheinen nicht in den Hostgruppen unter **Verbindungen** oder in der Serverliste. Die Einordnung verändert weder Profil-ID noch Zugangsdaten.
+Beim Anbieter **Konto verbinden** wählen, einen Namen vergeben und **Im Browser anmelden** öffnen. Das Masterpasswort kann zur Freigabe angefordert werden. Anmeldung und 2FA finden beim Anbieter statt. Danach gegebenenfalls Laufwerk oder Konto auswählen und **Cloudkonto speichern** wählen.
 
-Bei SFTP, FTP und FTPS im Profil **Bereich in der Seitenleiste → Speicher · Cloud / Netzlaufwerk** wählen, wenn der Zugang als Cloudspeicher dient. Normale Serverzugänge bleiben unter **Verbindungen**. Ein Cloudspeicher und ein Serverzugang desselben Hosts werden getrennt in ihren jeweiligen Bereichen angezeigt. Profilgruppen und Namen ändern diese Einordnung nicht.
+Diese Beta verwendet einen mitgelieferten, verkleinerten rclone-Kern. Da für Zumbyte noch keine eigenen OAuth-App-Registrierungen vorhanden sind, nennt die Zustimmungsseite **rclone**. Die Freigabe lässt sich später beim Anbieter widerrufen. Konto- oder Organisationsrichtlinien können die Zustimmung verhindern.
 
-Unter **Speicher → Netzwerk & Cloud** stehen die gespeicherten Speicherprofile mit **Öffnen**, **Bearbeiten** und **Entfernen** bereit. Dieselben Profilaktionen sind per Kontextmenü am Eintrag in der Seitenleiste erreichbar. **Entfernen** löscht das Profil nach Rückfrage, keine Dateien auf dem Speicher. Ein vorhandener oder konfigurierter iCloud-Drive-Ordner bekommt einen eigenen Eintrag unter **Speicher**; bei einem nicht verfügbaren Ordner öffnet er die Einrichtung.
+Tokens und weitere Sitzungsdaten liegen verschlüsselt im Arbeitsbereichstresor. Der Cloud-Helfer verwendet eine nur lokal erreichbare, zufällig authentifizierte Schnittstelle und keine dauerhafte Klartext-Konfiguration. Trennen, Sperren oder Beenden beendet den Helfer. Automatisches Verbinden kann pro Profil aktiviert werden; das entsperrt keinen gesperrten Tresor.
 
-## iCloud Drive
+## iCloud Drive direkt
 
-Die App sucht nach einem lokalen iCloud-Drive-Ordner. Wird er nicht gefunden, unter **Netzwerk & Cloud → iCloud Drive → Ordner auswählen** den synchronisierten Ordner wählen. **Durchsuchen** öffnet ihn in einem Dateitab. Über das Einstellungsicon lässt sich die Auswahl ändern.
+Bei **iCloud Drive · direkt** Apple Account, dessen reguläres Passwort und 2FA eingeben. Für diesen Drive-Zugang funktionieren **keine app-spezifischen Passwörter**. Der initiale Code-Schritt unterstützt `sms`, um eine SMS anzufordern. Sitzungen können ablaufen und eine erneute Anmeldung verlangen.
 
-Anmeldung, Synchronisierung, Platzhalter und Dateidownloads übernimmt iCloud für Windows beziehungsweise iCloud Drive unter macOS. ServerDesk führt keine Apple-Anmeldung durch und ersetzt keinen Sync-Client. Noch nicht heruntergeladene Dateien benötigen den verfügbaren Anbieter und eine Netzwerkverbindung. Das macOS-App-Paket ist weiterhin in Vorbereitung.
+Bei erweitertem Datenschutz kann Apple die Freigabe des Webzugriffs auf einem vertrauenswürdigen Gerät verlangen. Details stehen in der [rclone-iCloud-Dokumentation](https://rclone.org/iclouddrive/). Ein erfolgreicher lokaler Test ersetzt keine Anmeldung mit dem konkreten Konto.
 
-Das Masterkey-/Speicherpaar eines Arbeitsbereichs kann in diesem Ordner liegen. Beim Einrichten den Sync-Ordner wählen oder über **Exportieren / Speicherort** dorthin wechseln. Auf weiteren Systemen das passende Paar importieren. Siehe [Konflikte und Masterpasswort](Zugangstresor).
+## Lokale iCloud- und andere Sync-Ordner
 
-## Andere lokale Sync-Ordner
+Die lokale iCloud-Karte bleibt als Alternative verfügbar. **Ordner auswählen** beziehungsweise das Einstellungsicon wählt den vorhandenen Ordner; **Durchsuchen** öffnet ihn als Dateitab. Anmeldung, Platzhalter, Hintergrundsync und Nachladen übernimmt hier iCloud für Windows beziehungsweise das Betriebssystem. Auch vorhandene OneDrive-, Dropbox- oder Google-Drive-Ordner lassen sich lokal öffnen.
 
-OneDrive, Dropbox und Google Drive lassen sich über ihre vorhandenen lokalen Ordner öffnen. Dasselbe gilt für bereits eingebundene Laufwerke. Direkte OAuth-Anmeldung, eigene Sync-Engines und S3-Objektspeicher sind noch nicht enthalten.
+Ein Arbeitsbereichs-Masterkey-/Speicherpaar kann in einem synchronisierten lokalen Ordner liegen und auf weiteren Systemen importiert werden. Direkte Cloudprofile sind Dateizugänge, kein Hintergrund-Sync-Client für diesen Tresor. Siehe [Zugangstresor](Zugangstresor).
+
+## Nextcloud und WebDAV
+
+**Bei Nextcloud anmelden** verwendet eine HTTPS-Serveradresse und Browser-Login V2. Anmeldung, 2FA oder SSO erfolgen bei der eigenen Nextcloud. Nach der Freigabe erhält ServerDesk ein widerrufbares App-Passwort und legt ein WebDAV-Profil an. Die Anmeldung läuft nach spätestens 20 Minuten ab; Abbrechen beendet die Abfrage. Anmelde- und Antwortadressen müssen zum angegebenen Server gehören.
+
+Alternativ ein WebDAV-Profil mit HTTPS-DAV-Endpunkt, Benutzer und einem vom Anbieter vorgesehenen App-Passwort anlegen. Ein Browser-Link ist häufig kein DAV-Endpunkt. TLS-Zertifikatsprüfungen bleiben aktiv.
 
 ## SMB / NAS
 
-Eine Windows-Freigabe per UNC-Pfad wie `\\nas\daten` oder als bereits verbundenes Laufwerk öffnen. Ein SMB-Profil gruppiert und speichert diesen Pfad. Die Anmeldung übernimmt das Betriebssystem. Der ServerDesk-Tresor richtet aktuell keine eigene SMB-Sitzung mit beliebigen Zugangsdaten ein.
+Eine Windows-Freigabe per UNC-Pfad wie `\\nas\daten` oder als verbundenes Laufwerk öffnen. Die Anmeldung übernimmt das Betriebssystem. Der Tresor richtet derzeit keine separate SMB-Anmeldung ein. Der neue Cloud-Kern enthält kein SMB-Backend.
 
-## WebDAV / Nextcloud
+## Dateien und Profile
 
-Ein WebDAV-Profil mit HTTPS-Endpunkt, Benutzer und passendem Zugang anlegen. Der Server muss Verzeichnislisten und benötigte Dateioperationen erlauben. Die genaue URL und eventuell nötige App-Passwörter stammen vom Anbieter. Ein Browser-Login-Link ist häufig nicht identisch mit dem DAV-Endpunkt. TLS-Zertifikatsprüfungen bleiben aktiv.
+Profile bieten **Öffnen**, **Bearbeiten** und **Entfernen**, ebenso das Sidebar-Kontextmenü. Dateien über die beiden Explorer-Bereiche und Transferfunktionen verwalten. Vorhandene Ziele werden nicht still überschrieben. Anbieterberechtigungen, API-Limits und Netzwerkfehler können Aktionen verhindern. Entfernen eines Profils löscht keine Cloud-Dateien und widerruft nicht automatisch die Anbieterfreigabe.
 
-Weiter: [Verbindungen](Verbindungen) · [Fehlerbehebung](Fehlerbehebung)
+Echte externe Cloudkonten wurden noch nicht angemeldet. Geprüft sind lokale Roundtrips über den tatsächlichen Cloud-Kern sowie Nextcloud-Protokollantworten in einer isolierten Testumgebung. Ein Mac-Paket und S3 stehen noch aus.
+
+Weiter: [Verbindungen](Verbindungen) · [Lizenzen](Lizenzen) · [Fehlerbehebung](Fehlerbehebung)

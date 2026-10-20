@@ -32,3 +32,5 @@ Nach einem Rollback unterdrückt die App den Hinweis auf die gerade übersprunge
 ## Fehler und Wiederherstellung
 
 GitHub-Anfragelimits, fehlende Assets oder abweichende Prüfsummen verhindern die Installation und erscheinen als Meldung. Ohne vollständigen Download findet keine geplante Anwendung durch ServerDesk statt. Bei einem beschädigten installierten Paket den gewünschten offiziellen Installer erneut verwenden. Die Konfigurationssicherung wird nicht ungefragt über die aktuelle Konfiguration kopiert. `update-history.log` nennt Versionswechsel und Sicherungspfad, keine Zugangspasswörter.
+
+Bei direkten Cloudkonten im aktuellen Arbeitsbereich blockiert Beta 8 zusätzlich Rückwechsel auf ältere Versionen. Ältere Ausgaben kennen diese Anbieterprofile nicht.
