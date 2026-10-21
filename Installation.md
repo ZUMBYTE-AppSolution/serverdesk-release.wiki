@@ -23,6 +23,14 @@ Ab Beta 11 stehen eigene Pakete für **Apple Silicon (osx-arm64)** und **Intel (
 
 Die Beta-App ist lokal ad hoc signiert, aber noch nicht mit einem Developer-ID-Zertifikat signiert oder von Apple notarisiert. Gatekeeper kann daher eine zusätzliche Freigabe verlangen. Nur die offiziellen Downloads und deren Prüfsummen verwenden. Eine Apple-Notarisierung wird mit einer späteren Veröffentlichung ergänzt.
 
+### Das passende Paket und die Apple-Warnung
+
+**Apple-Chip (M1 und neuer): arm64. Intel-Prozessor: x64.** Die Intel-Ausgabe auf einem Apple-Silicon-Mac benötigt Rosetta; für diese Macs die native arm64-Ausgabe verwenden.
+
+Bei der aktuellen Beta kann Apple die Herkunft und Notarisierung noch nicht bestätigen. Für eine bewusste Freigabe des offiziellen Downloads: Das passende Paket einmal starten und die Meldung schließen. Anschließend **Systemeinstellungen → Datenschutz & Sicherheit → Dennoch öffnen** wählen und den Installationsstart bestätigen. Falls die installierte App ebenfalls blockiert wird, die Freigabe für ServerDesk wiederholen. [Apples Anleitung zur einzelnen Ausnahme](https://support.apple.com/de-de/102445).
+
+Eine Installation ohne diese zusätzliche Freigabe erfordert eine Developer-ID-Signatur und Apple-Notarisierung; beides ist in dieser Beta noch nicht enthalten.
+
 Die lokale Konfiguration liegt unter `~/Library/Application Support/Zumbyte/ServerDesk`. Optionale Gerätefreigaben liegen im macOS-Schlüsselbund; der Schlüsselbund muss für das angemeldete Benutzerkonto verfügbar sein. Ohne Gerätefreigabe lässt sich der Arbeitsbereich weiterhin per Masterpasswort öffnen. Beim Gerätewechsel das verschlüsselte Masterkey-/Speicherpaar importieren. Alte, ausschließlich mit Windows-DPAPI geschützte Zugänge zuerst unter Windows in einen verschlüsselten Arbeitsbereich migrieren.
 
 Autostart wird unter **Einstellungen → Start & Sitzungen** aktiviert, nachdem die App in Programme liegt. Der eigenständige Editor steht als eingebettete **ServerDesk Editor.app** unter „Öffnen mit“ und über Finder-Dienste zur Verfügung. Finder-Dienste lassen sich bei Bedarf in den macOS-Tastatureinstellungen unter Kurzbefehle → Dienste aktivieren.
