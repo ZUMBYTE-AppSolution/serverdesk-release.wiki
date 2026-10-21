@@ -18,7 +18,7 @@ Ab Beta 7 kann eine sechsstellige App-PIN für Auto-Lock eingerichtet werden. Di
 | Konfiguration | `%LOCALAPPDATA%\Zumbyte\ServerDesk\workspaces.json` |
 | Konfigurationssicherung | `workspaces.json.bak`, zusätzliche Sicherung vor Updates |
 | Arbeitsbereich | Eigenes `.zmasterkey` / `.zstorage`-Paar; lokal, externer Datenträger oder Sync-Ordner |
-| Gerätefreigabe (optional) | Lokal `device-unlock.json`, unter Windows DPAPI für aktuelles Benutzerkonto |
+| Gerätefreigabe (optional) | Lokal `device-unlock.json` als Zuordnung; der Schlüssel ist unter Windows DPAPI-geschützt, unter macOS im Benutzer-Schlüsselbund |
 | Verschlüsselte Sicherungen | `.zstorage.bak`, `.zstorage.history`, einmalige `migration-….zbackup` |
 | Editor-Arbeitskopien | `%LOCALAPPDATA%\Zumbyte\ServerDesk\EditorCache` |
 | Downloads | Direkt im gewählten Zielordner; unvollständige Dateien mit Kennzeichnung |

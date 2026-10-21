@@ -19,6 +19,12 @@ Die portable Ausgabe verwendet ebenfalls das Benutzerprofil; „portabel“ besc
 
 ## macOS
 
-Die gemeinsame Codebasis und das portable Tresorformat sind für mehrere Betriebssysteme ausgelegt. Ein geprüftes, signiertes oder notarisiertes macOS-Paket und eine macOS-RDP-Implementierung gehören noch nicht zu dieser Beta. Eine Windows-EXE lässt sich auf macOS nicht direkt starten.
+Ab Beta 11 stehen eigene Pakete für **Apple Silicon (osx-arm64)** und **Intel (osx-x64)** ab macOS 14 bereit. Beide enthalten ihre Laufzeiten und die native RDP-Komponente. Im Release die passende `.pkg`-Datei installieren oder die Mac-ZIP entpacken und die vollständige `.app` in **Programme** ablegen. Die Unterordner des App-Pakets gehören zusammen.
+
+Die Beta-App ist lokal ad hoc signiert, aber noch nicht mit einem Developer-ID-Zertifikat signiert oder von Apple notarisiert. Gatekeeper kann daher eine zusätzliche Freigabe verlangen. Nur die offiziellen Downloads und deren Prüfsummen verwenden. Eine Apple-Notarisierung wird mit einer späteren Veröffentlichung ergänzt.
+
+Die lokale Konfiguration liegt unter `~/Library/Application Support/Zumbyte/ServerDesk`. Optionale Gerätefreigaben liegen im macOS-Schlüsselbund; der Schlüsselbund muss für das angemeldete Benutzerkonto verfügbar sein. Ohne Gerätefreigabe lässt sich der Arbeitsbereich weiterhin per Masterpasswort öffnen. Beim Gerätewechsel das verschlüsselte Masterkey-/Speicherpaar importieren. Alte, ausschließlich mit Windows-DPAPI geschützte Zugänge zuerst unter Windows in einen verschlüsselten Arbeitsbereich migrieren.
+
+Autostart wird unter **Einstellungen → Start & Sitzungen** aktiviert, nachdem die App in Programme liegt. Der eigenständige Editor steht als eingebettete **ServerDesk Editor.app** unter „Öffnen mit“ und über Finder-Dienste zur Verfügung. Finder-Dienste lassen sich bei Bedarf in den macOS-Tastatureinstellungen unter Kurzbefehle → Dienste aktivieren.
 
 Weiter: [Explorer](Explorer) · [Zugangstresor](Zugangstresor) · [Updates](Updates-und-Rollback)

@@ -11,6 +11,8 @@ ServerDesk verwendet ausschließlich GitHub Releases aus dem öffentlichen Repos
 | Release | Stabile Versionen ohne Vorabversionssuffix | `releases.win-release.json` |
 | Beta | Als Prerelease veröffentlichte Vorabversionen | `releases.win-beta.json` |
 
+Mac-Pakete verwenden eigene Feeds: `releases.osx-arm64-beta.json` / `releases.osx-arm64-release.json` für Apple Silicon und `releases.osx-x64-beta.json` / `releases.osx-x64-release.json` für Intel. Jede App bietet nur zu ihrem Betriebssystem und Prozessor passende Pakete an. Die erste Mac-Ausgabe ist Beta 11; ein älteres Windows-Paket wird auf dem Mac nicht als Rollback angeboten.
+
 Eine Beta verwendet standardmäßig Beta. Unter **Einstellungen → Updates & Versionen** lässt sich die Auswahl ändern. Enthält ein Kanal keine Veröffentlichung, zeigt die App dies an; sie installiert nicht automatisch etwas aus dem anderen Kanal. Versionen werden semantisch geordnet: `beta.10` folgt auf `beta.2`.
 
 ## Prüfen und installieren

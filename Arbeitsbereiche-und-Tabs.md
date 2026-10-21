@@ -6,7 +6,7 @@ Das Fenstersymbol oben rechts öffnet **Neues Fenster**. Dort lassen sich eigene
 
 Dateien lassen sich auch fensterübergreifend per Drag-and-drop oder Strg+C/X/V übertragen. Für Verbindungen anderer Arbeitsbereiche zuerst dort entsperren; deren Zugangsdaten bleiben getrennt. Beim fensterübergreifenden Ausschneiden wird die Quelle erst nach erfolgreicher Übertragung und Inhaltsprüfung entfernt.
 
-Ein Arbeitsbereich bündelt Dateipfade, Tabs, deren Position links/rechts und abgekoppelte Fenster. Er eignet sich etwa für ein Kundenprojekt, Entwicklung oder Serverwartung. Oben wird der aktuelle Arbeitsbereich ausgewählt. Neue Arbeitsbereiche entstehen über `+`, `Strg+N` oder die Einstellungen. Umbenennen erfolgt unter Einstellungen.
+Ein Arbeitsbereich bündelt Dateipfade, Tabs, deren Position links/rechts und abgekoppelte Fenster. Er eignet sich etwa für ein Kundenprojekt, Entwicklung oder Serverwartung. Oben wird der aktuelle Arbeitsbereich ausgewählt. Neue Arbeitsbereiche entstehen über **Neuen Arbeitsbereich erstellen** am Ende des Arbeitsbereich-Dropdowns, `Strg+N` beziehungsweise `⌘N` auf dem Mac oder die Einstellungen. Umbenennen erfolgt unter Einstellungen.
 
 ## Tabs lösen und andocken
 

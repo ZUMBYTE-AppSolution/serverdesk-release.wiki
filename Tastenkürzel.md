@@ -27,4 +27,4 @@ Die Dateikürzel wirken in der aktiven Dateiliste. In Such- und Adressfeldern be
 | Strg+K | Neues Verbindungsprofil |
 | Strg+N | Neuer Arbeitsbereich |
 
-Tab-Kontextmenüs bieten Abkoppeln, Wechsel in den anderen Bereich und Schließen. Spalten-Kontextmenüs steuern Sichtbarkeit. Favoriten-Kontextmenüs ändern Name und Farbe. Die Windows-Tastenkürzel sind der in dieser Beta geprüfte Bezug; die endgültigen macOS-Belegungen werden mit einem Mac-Build überprüft.
+Tab-Kontextmenüs bieten Abkoppeln, Wechsel in den anderen Bereich und Schließen. Spalten-Kontextmenüs steuern Sichtbarkeit. Favoriten-Kontextmenüs ändern Name und Farbe. Unter macOS ersetzt **⌘** die **Strg**-Taste für Datei- und Editoraktionen. **⌘⌫** löscht lokale Dateien nach Rückfrage über den Papierkorb. Im Terminal kopiert ⌘C die Auswahl, während Ctrl+C den laufenden Befehl unterbricht.
