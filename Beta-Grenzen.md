@@ -5,7 +5,7 @@ Diese Liste grenzt vorhandene Funktionen von geplanten Erweiterungen ab. Sie ist
 | Bereich | Aktueller Stand |
 | --- | --- |
 | Windows | Native x64-Ausgabe mit selbst enthaltenen .NET-Laufzeiten |
-| macOS | Native App für Apple Silicon und Intel ab macOS 14; lokal ad hoc signiert, noch nicht Apple-notarisiert |
+| macOS | Native App für Apple Silicon und Intel ab macOS 14; ab Beta 12 mit Developer ID signiert und Apple-notarisiert |
 | RDP | Microsoft-Steuerelement unter Windows, nativer FreeRDP-Client auf dem Mac; lokales TLS-RDP mit Bild/Eingaben geprüft, externe NLA-Serveranmeldung noch nicht beobachtet |
 | VNC | Echter lokaler RFB-Handshake, Bild und Eingaben geprüft; serverabhängige Sicherheitsverfahren |
 | Netzwerksuche | Aktive LAN-/WLAN-Adapter, lokale IPv4-Netze mit höchstens 1024 Adressen je Suche; RDP 3389, VNC 5900–5905; keine IPv6-, Internet- oder beliebigen Portscans |
@@ -19,7 +19,7 @@ Diese Liste grenzt vorhandene Funktionen von geplanten Erweiterungen ab. Sie ist
 | Editor | Eigenes Fenster mit Dateitabs, Schriftwahl, Encoding, Regex, Faltung, Vergleich, Dateiüberwachung und begrenzter lokaler Dateisuche; Parserabdeckung je Sprache unterschiedlich, keine Makros und keine vollständige IDE |
 | Rechte | SFTP, serverabhängig; keine vollständige Windows-ACL-Verwaltung |
 | Arbeitsbereichssync | Verschlüsseltes Masterkey-/Speicherpaar mit Verbindungen und Zugängen, laufende Überwachung und Konfliktschutz; keine atomaren Transaktionen zwischen Rechnern oder automatische Konfliktzusammenführung |
-| Updates | Installer, Release/Beta und versionierte Vollpakete je Plattform/Prozessor; Windows unsigniert, Mac ad hoc signiert, noch ohne Apple-Notarisierung |
+| Updates | Installer, Release/Beta und versionierte Vollpakete je Plattform/Prozessor; Windows unsigniert, Mac ab Beta 12 mit Developer ID signiert und Apple-notarisiert |
 
 Die automatischen Prüfungen verwenden isolierte Profile und synthetische Daten. Sie prüfen echte lokale Dateioperationen, Verschlüsselung, Editor-Konflikte, UI-Handler und Remoteprotokoll-/Fensterintegration. Sie greifen nicht auf persönliche Passwörter oder unbekannte Produktivserver zu.
 

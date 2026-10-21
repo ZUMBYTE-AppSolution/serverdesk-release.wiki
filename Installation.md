@@ -9,7 +9,7 @@ Die aktuelle Ausgabe richtet sich an Windows 10/11, x64. App und RDP-Host enthal
 3. Für eine portable Nutzung die `Portable.zip` vollständig entpacken und `Zumbyte - ServerDesk.exe` im Hauptordner starten. Die Unterordner `current` und `current/rdp` gehören zum Paket.
 4. Nach dem ersten Start erscheint das Changelog. Anschließend die beiden Dateibereiche auf die gewünschten Ordner einstellen.
 
-Die Pakete sind derzeit unsigniert. `SHA256SUMS.txt` enthält die Prüfsummen der Release-Dateien. Unter PowerShell lässt sich eine Datei mit `Get-FileHash -Algorithm SHA256 <Datei>` prüfen. Ein Hash aus derselben Downloadquelle ersetzt keine Herausgebersignatur.
+Die Windows-Pakete sind derzeit unsigniert. `SHA256SUMS.txt` enthält die Prüfsummen der Release-Dateien. Unter PowerShell lässt sich eine Datei mit `Get-FileHash -Algorithm SHA256 <Datei>` prüfen. Ein Hash aus derselben Downloadquelle ersetzt keine Herausgebersignatur.
 
 ## Konfiguration und Migration
 
@@ -21,15 +21,13 @@ Die portable Ausgabe verwendet ebenfalls das Benutzerprofil; „portabel“ besc
 
 Ab Beta 11 stehen eigene Pakete für **Apple Silicon (osx-arm64)** und **Intel (osx-x64)** ab macOS 14 bereit. Beide enthalten ihre Laufzeiten und die native RDP-Komponente. Im Release die passende `.pkg`-Datei installieren oder die Mac-ZIP entpacken und die vollständige `.app` in **Programme** ablegen. Die Unterordner des App-Pakets gehören zusammen.
 
-Die Beta-App ist lokal ad hoc signiert, aber noch nicht mit einem Developer-ID-Zertifikat signiert oder von Apple notarisiert. Gatekeeper kann daher eine zusätzliche Freigabe verlangen. Nur die offiziellen Downloads und deren Prüfsummen verwenden. Eine Apple-Notarisierung wird mit einer späteren Veröffentlichung ergänzt.
+Ab **Beta 12** sind die Mac-App einschließlich Editor und nativer Komponenten mit **Developer ID Application: Andreas Zumbansen (J97L2NDXQR)** und der Installer mit **Developer ID Installer** signiert. App und Installer wurden von Apple notarisiert. Die beigefügten Prüftickets erlauben auch die Prüfung ohne erneutes Laden des Tickets von Apple. Gatekeepers Signatur- und Notarisierungsprüfung wurde für beide Prozessorvarianten bestätigt.
 
-### Das passende Paket und die Apple-Warnung
+### Das passende Paket wählen
 
 **Apple-Chip (M1 und neuer): arm64. Intel-Prozessor: x64.** Die Intel-Ausgabe auf einem Apple-Silicon-Mac benötigt Rosetta; für diese Macs die native arm64-Ausgabe verwenden.
 
-Bei der aktuellen Beta kann Apple die Herkunft und Notarisierung noch nicht bestätigen. Für eine bewusste Freigabe des offiziellen Downloads: Das passende Paket einmal starten und die Meldung schließen. Anschließend **Systemeinstellungen → Datenschutz & Sicherheit → Dennoch öffnen** wählen und den Installationsstart bestätigen. Falls die installierte App ebenfalls blockiert wird, die Freigabe für ServerDesk wiederholen. [Apples Anleitung zur einzelnen Ausnahme](https://support.apple.com/de-de/102445).
-
-Eine Installation ohne diese zusätzliche Freigabe erfordert eine Developer-ID-Signatur und Apple-Notarisierung; beides ist in dieser Beta noch nicht enthalten.
+Für Beta 11 und ältere Downloads ohne Apple-Notarisierung bitte den aktuellen Installer verwenden. Falls macOS weiterhin eine Warnung meldet, Version und Dateiname mit dem aktuellen offiziellen Download vergleichen und die Datei erneut laden. Gatekeeper muss für ServerDesk nicht global deaktiviert werden.
 
 Die lokale Konfiguration liegt unter `~/Library/Application Support/Zumbyte/ServerDesk`. Optionale Gerätefreigaben liegen im macOS-Schlüsselbund; der Schlüsselbund muss für das angemeldete Benutzerkonto verfügbar sein. Ohne Gerätefreigabe lässt sich der Arbeitsbereich weiterhin per Masterpasswort öffnen. Beim Gerätewechsel das verschlüsselte Masterkey-/Speicherpaar importieren. Alte, ausschließlich mit Windows-DPAPI geschützte Zugänge zuerst unter Windows in einen verschlüsselten Arbeitsbereich migrieren.
 

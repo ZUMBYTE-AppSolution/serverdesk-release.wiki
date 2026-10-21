@@ -19,7 +19,7 @@ Eine Beta verwendet standardmäßig Beta. Unter **Einstellungen → Updates & Ve
 
 Beim Start prüfen und benachrichtigen oder nur manuell prüfen. Bei einer neuen Version zeigt die App deren Changelog. **Diese Version installieren** lädt erst nach einer eigenen Bestätigung. Die aktuelle Ausgabe muss über den Installer installiert sein; portable Pakete verwenden einen manuellen Austausch.
 
-Der Feed wird aus genau dem ausgewählten Release-Tag gelesen. App-ID, Version, Kanal, Paketname, Dateigröße und SHA256 müssen passen. Soweit GitHub einen eigenen SHA256-Digest liefert, wird er ebenfalls verglichen. Das Paket stammt aus dem offiziellen Repository. Es handelt sich trotzdem um derzeit unsignierte Binärdateien; Prüfsummen sind keine unabhängige Herausgebersignatur.
+Der Feed wird aus genau dem ausgewählten Release-Tag gelesen. App-ID, Version, Kanal, Paketname, Dateigröße und SHA256 müssen passen. Soweit GitHub einen eigenen SHA256-Digest liefert, wird er ebenfalls verglichen. Das Paket stammt aus dem offiziellen Repository. Mac-Pakete ab Beta 12 sind zusätzlich mit Developer ID signiert und von Apple notarisiert. Windows-Pakete sind derzeit unsigniert; Prüfsummen ersetzen keine unabhängige Herausgebersignatur. Ein Mac-Rollback auf Beta 11 führt wieder zur damaligen Ausgabe ohne Apple-Notarisierung.
 
 Nach erfolgreichem Download und Prüfung werden ungespeicherte Editoren abgefragt und die Konfiguration in `UpdateBackups/<Zeit>-<Version>` gesichert. Offene Bearbeitungen und laufende Dateiaktionen werden in allen vollständigen App-Fenstern geprüft. Erst dann beendet sich die App und der Updater setzt das Paket ein. Remotesitzungen werden dabei getrennt. Nach dem Versionswechsel erscheint das mitgelieferte Changelog einmal.
 
