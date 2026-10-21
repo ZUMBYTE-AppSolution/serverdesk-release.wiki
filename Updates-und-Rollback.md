@@ -36,3 +36,9 @@ Nach einem Rollback unterdrückt die App den Hinweis auf die gerade übersprunge
 GitHub-Anfragelimits, fehlende Assets oder abweichende Prüfsummen verhindern die Installation und erscheinen als Meldung. Ohne vollständigen Download findet keine geplante Anwendung durch ServerDesk statt. Bei einem beschädigten installierten Paket den gewünschten offiziellen Installer erneut verwenden. Die Konfigurationssicherung wird nicht ungefragt über die aktuelle Konfiguration kopiert. `update-history.log` nennt Versionswechsel und Sicherungspfad, keine Zugangspasswörter.
 
 Bei direkten Cloudkonten im aktuellen Arbeitsbereich blockiert Beta 8 zusätzlich Rückwechsel auf ältere Versionen. Ältere Ausgaben kennen diese Anbieterprofile nicht.
+
+## Mac verlangt erneut den Installer
+
+Bis einschließlich Beta 15 wurden auch installierte Mac-Apps durch die Portabel-Erkennung der Updatebibliothek blockiert. Daher wurde vor dem Download auf den GitHub-Installer verwiesen. Die Korrektur ist ab Beta 16 enthalten.
+
+Für den Wechsel von einer betroffenen älteren Mac-Version Beta 16 einmalig über den passenden offiziellen [Mac-Installer](https://github.com/ZUMBYTE-AppSolution/serverdesk-release/releases/tag/v0.2.0-beta.16) installieren. Danach können weitere Updates aus dem erkannten App-Bundle heraus geladen und angewendet werden. Arbeitsbereiche und Tresordateien bleiben erhalten. Direkt gestartete Entwicklungsdateien außerhalb eines App-Bundles unterstützen diesen Weg nicht. Windows benötigt für integrierte Updates weiterhin die installierte Ausgabe.
