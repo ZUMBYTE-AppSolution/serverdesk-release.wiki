@@ -55,3 +55,11 @@ Für SSH und SFTP den kurzen Benutzernamen des macOS-Kontos verwenden. Im Mac-Te
 `Permission denied (keyboard-interactive)` bedeutet, dass der Server die Anmeldung abgelehnt hat. „Keyboard Interactive“ ist das verwendete SSH-Anmeldeverfahren. Ab Beta 16 öffnet ServerDesk nach einer abgelehnten Anmeldung unmittelbar die Zugangsauswahl mit leerem Passwortfeld. Einen passenden Tresorzugang wählen oder das Benutzerpasswort erneut eingeben. Auch nach einem abgelehnten SSH-Schlüssel lässt sich so eine Passwortanmeldung auswählen. Die Passphrase des privaten Schlüssels wird nicht als Benutzerpasswort verwendet.
 
 Ohne aktivierte Speicheroption gelten korrigierte Anmeldedaten nur für die Sitzung; bestehende Tresoreinträge werden nicht überschrieben. Das Speichern verlangt eine erfolgreiche Anmeldung und die Masterfreigabe. Passwortänderungsdialoge, Einmalcodes und gemischte Mehrfaktorabfragen werden nicht automatisch beantwortet; dafür einen vom Server zugelassenen unterstützten Zugang verwenden.
+
+## Passwort und Benutzer stimmen, aber der SSH-Schlüssel wird abgelehnt
+
+Der Schlüssel im Tresor und die Freigabe des Schlüssels auf dem Zielsystem sind zwei getrennte Schritte. Beim üblichen OpenSSH-Setup muss der zum privaten Schlüssel gehörende öffentliche Schlüssel im Zielkonto in `~/.ssh/authorized_keys` zugelassen sein. Ein anderer bereits funktionierender SSH-Zugang kann einen anderen Schlüssel verwenden. Auch gleiche Dateinamen garantieren nach einem erneuten Erzeugen nicht denselben Schlüssel.
+
+Zum Vergleichen auf dem Client `ssh-keygen -lf /Pfad/zum/Schlüssel.pub` und auf dem Zielsystem `ssh-keygen -lf ~/.ssh/authorized_keys` verwenden. Der SHA256-Fingerabdruck des Anmeldeschlüssels muss übereinstimmen. Er ist unabhängig vom Hostschlüssel-Fingerabdruck, mit dem ServerDesk die Identität des SSH-Servers prüft. Den privaten Schlüssel vertraulich behandeln; für die serverseitige Freigabe wird dessen öffentlicher Teil benötigt.
+
+Nach einer neuen Freigabe erneut verbinden und ausdrücklich den gewünschten Tresoreintrag wählen. Wurde eine Schlüsseldatei zwischenzeitlich neu erzeugt, den privaten Schlüssel im Tresor über **Bearbeiten → Durchsuchen** erneut auswählen. ServerDesk verwendet den verschlüsselten, gespeicherten Schlüsselinhalt auch auf anderen Geräten; eine nachträglich veränderte Quelldatei ersetzt diesen Inhalt nicht automatisch.
