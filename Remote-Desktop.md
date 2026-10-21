@@ -24,6 +24,32 @@ VNC wird über einen eingebauten RFB-Client dargestellt. Bildschirmaktualisierun
 
 Klassische VNC-Passwortverfahren verschlüsseln nicht automatisch den gesamten Bildschirmverkehr. Diese Beta richtet keinen SSH-Tunnel oder VPN ein. Den Server über das dafür vorgesehene sichere Netzwerk erreichen. Die App behauptet keine TLS-Unterstützung für jede beliebige VNC-Variante.
 
+## Bildgröße, Auflösung und Eingabe
+
+Die Werkzeugleiste über dem Bild bietet **An Fenster anpassen** (Standard), **An Breite anpassen** und **25–300 % Zoom**. Bei fester Vergrößerung erscheinen bei Bedarf Scrollleisten. 100 % bedeutet ein Remote-Pixel pro physischem Bildschirmpixel. Die lokale Skalierung verändert die Auflösung des Servers nicht.
+
+Im zweiten Dropdown eine Remote-Auflösung wählen: automatisch anhand der Fenstergröße, gängige Größen bis 3840 × 2160 oder **Eigene Auflösung** (gerade Breite, 320–8192 × 200–8192 Pixel). VNC behält standardmäßig die Serverauflösung bei. Dynamische Änderungen erfordern die entsprechende Serverfreigabe. Wenn diese fehlt, bleibt die lokale Skalierung verfügbar; RDP verwendet die angefragte Auflösung beim nächsten Verbinden. Die Aktualisieren-Aktion wiederholt eine Anfrage. Automatische Anfragen werden nach einer Ablehnung unterbrochen, bis die Auflösung erneut manuell gewählt wird.
+
+**Anzeige und Eingabe** öffnet die weiteren Einstellungen:
+
+| Option | Wirkung |
+| --- | --- |
+| Bildglättung | Interpolation für das skalierte VNC-/Mac-RDP-Bild |
+| Nur ansehen | Unterdrückt Maus- und Tastatureingaben |
+| Zwischenablage | Freigabe für die Remotesitzung, nach erneutem Verbinden ausgehandelt |
+| Vollbild | Öffnet denselben Tab in einem abgekoppelten Vollbildfenster; über das Vollbildsymbol wieder zurück |
+| RDP-Qualität und Farbtiefe | Langsame Verbindung, ausgewogen oder hohe Qualität; 16, 24 oder 32 Bit beim nächsten Verbinden |
+| Remote-DPI | Größe von Text und Apps auf dem RDP-Rechner; 100–300 %, soweit vom Server unterstützt |
+| VNC-Bildübertragung | JPEG-Qualität, Kompressionsstufe, maximale Bildabfragen pro Sekunde und Shared Session beim nächsten Verbinden |
+
+Die Server bestimmen die tatsächlich ausgehandelte Farbtiefe, Bildrate und Auflösung. Bildabfragen pro Sekunde sind keine Zusage der erreichbaren Bildrate. Über das Tastatursymbol lassen sich beispielsweise Strg+Alt+Entf oder Alt+Tab an die Remotesitzung senden. Im Nur-Ansehen-Modus ist das gesperrt.
+
+Die App merkt sich die Anzeigeeinstellungen des Tabs auch beim Abkoppeln. **Als Standard für diese Verbindung speichern** schreibt die Optionen nach Masterpasswort-Freigabe in den verschlüsselten Arbeitsbereich. Neue Tabs verwenden diesen Standard. Ohne gespeicherten Standard wird ein großer Desktop eingepasst.
+
+## Anmeldedaten auswählen
+
+Fehlt ein zugewiesener Zugang, erscheint die gemeinsame Anmeldung mit Tresorauswahl oder Passwortfeld. Die Checkbox erlaubt verschlüsseltes Speichern; ohne sie gilt die Eingabe nur im aktuell entsperrten Arbeitsbereich. Über das Schlüsselsymbol können die Anmeldedaten für eine erneute Verbindung gewechselt werden. Siehe [Zugangstresor](Zugangstresor).
+
 ## Trennen und Neustarten
 
 **Trennen** beendet die Netzwerkverbindung; **Verbinden** startet sie erneut. Ein Tabwechsel oder Andocken beendet die Sitzung nicht. Ein App-Update oder das Beenden der Anwendung trennt aktive Remotesitzungen. Der Arbeitsplatz des entfernten Rechners richtet sich anschließend nach dessen Sitzungsrichtlinien.

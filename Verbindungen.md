@@ -35,7 +35,7 @@ SSH öffnet eine dauerhafte Shell mit `xterm-256color`, PTY, ANSI-Farben, Eingab
 
 ## Statusanzeigen
 
-Die Seitenleiste gruppiert Profile desselben Hosts aufklappbar; darunter stehen die Protokolle. Bei mehreren Profilen desselben Protokolls erscheint zusätzlich der Profilname. Auf- und Zuklappen bleibt gespeichert. Groß-/Kleinschreibung, Port und URL-/UNC-Schreibweise werden für die Gruppierung normalisiert. DNS-Aliase und IP-Adressen werden nicht automatisch als derselbe Host zusammengeführt.
+Die Seitenleiste gruppiert Profile desselben Hosts aufklappbar. Die Überschrift übernimmt den ersten benutzerdefinierten Verbindungsnamen; jeder Untereintrag zeigt seinen eigenen Namen und daneben das Protokoll. Die Zieladresse ist im Tooltip sichtbar. Auf- und Zuklappen bleibt gespeichert. Groß-/Kleinschreibung, Port und URL-/UNC-Schreibweise werden für die Gruppierung normalisiert. DNS-Aliase und IP-Adressen werden nicht automatisch als derselbe Host zusammengeführt.
 
 Der Status erscheint rechtsbündig und vertikal mittig in Seitenleiste, Systemliste und Sitzungswerkzeugleiste: grau für getrennt, gelb während des Verbindungsaufbaus oder bei Fehlern, grün bei erfolgreicher Verbindung. Die Tabköpfe bleiben ohne Statuspunkt. Ein Host ist grün, sobald mindestens ein zugehöriges Profil verbunden ist; die Untereinträge zeigen den einzelnen Zustand. Ein gespeichertes Profil oder aktivierter Autostart zählt noch nicht als verbunden. Im Explorer wird **Verbinden** nach einer erfolgreichen Dateiverbindung durch **Verbunden** und eine Aktion zum Trennen ersetzt.
 

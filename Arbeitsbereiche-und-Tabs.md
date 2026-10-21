@@ -8,6 +8,16 @@ Dateien lassen sich auch fensterübergreifend per Drag-and-drop oder Strg+C/X/V 
 
 Ein Arbeitsbereich bündelt Dateipfade, Tabs, deren Position links/rechts und abgekoppelte Fenster. Er eignet sich etwa für ein Kundenprojekt, Entwicklung oder Serverwartung. Oben wird der aktuelle Arbeitsbereich ausgewählt. Neue Arbeitsbereiche entstehen über **Neuen Arbeitsbereich erstellen** am Ende des Arbeitsbereich-Dropdowns, `Strg+N` beziehungsweise `⌘N` auf dem Mac oder die Einstellungen. Umbenennen erfolgt unter Einstellungen.
 
+## Arbeitsbereiche löschen
+
+Unter **Einstellungen → Arbeitsbereiche** entfernt das Papierkorbsymbol den jeweiligen Arbeitsbereich aus dieser App. Das gilt auch für den ursprünglichen Standard-Arbeitsbereich und den letzten verbleibenden Arbeitsbereich. Für einen anderen Arbeitsbereich zuerst mit dessen Masterpasswort entsperren; das Löschen verwendet die zehnminütige Sicherheitsfreigabe dieses Arbeitsbereichs und verlangt eine eigene Bestätigung.
+
+Die App beendet dessen Verbindungen und abgekoppelte Fenster in allen geöffneten App-Fenstern und entfernt gespeicherte Gerätefreigaben. Laufende Dateiaktionen müssen zuerst abgeschlossen werden. Ungespeicherte Editoränderungen lassen sich speichern, bewusst verwerfen oder durch Abbrechen erhalten. Andere Arbeitsbereiche und deren Sitzungen bleiben bestehen.
+
+**Masterkey und verschlüsselte Speicherdatei bleiben am bisherigen Speicherort erhalten.** Das Entfernen aus dieser App löscht keine synchronisierten Dateien auf anderen Geräten. Das erhaltene Dateipaar kann mit dem Masterpasswort erneut importiert werden. Lokale Dateien und Serverdateien werden ebenfalls nicht gelöscht.
+
+Nach dem Löschen des letzten Arbeitsbereichs zeigt ServerDesk die Startansicht **Keine Arbeitsbereiche vorhanden** mit Erstellen und Importieren. Auch beim nächsten Start wird kein Standard-Arbeitsbereich automatisch neu angelegt.
+
 ## Tabs lösen und andocken
 
 Explorer-, Editor-, SSH-, RDP- und VNC-Tabs verwenden dasselbe Fenstermodell. Den Tabkopf gedrückt halten und aus dem Tab-Bereich ziehen, um ein zusätzliches Desktopfenster zu öffnen. Alternativ im Tab-Kontextmenü **In eigenem Fenster öffnen** wählen. In jedem Tab bleibt nur der Schließen-Button; den Hinweis zum Ziehen findest du unten in der Statusleiste.

@@ -18,7 +18,7 @@ Diese Liste grenzt vorhandene Funktionen von geplanten Erweiterungen ab. Sie ist
 | SMB | Windows-Betriebssystemfreigaben/Systemanmeldung; auf macOS NetFS mit Tresorzugang. Vorhandene Systemmounts bleiben bestehen; selbst eingehängte Freigaben werden beim Trennen ohne Zwang ausgeworfen, sofern kein anderes Programm sie belegt |
 | Editor | Eigenes Fenster mit Dateitabs, Schriftwahl, Encoding, Regex, Faltung, Vergleich, Dateiüberwachung und begrenzter lokaler Dateisuche; Parserabdeckung je Sprache unterschiedlich, keine Makros und keine vollständige IDE |
 | Rechte | SFTP, serverabhängig; keine vollständige Windows-ACL-Verwaltung |
-| Arbeitsbereichssync | Verschlüsseltes Masterkey-/Speicherpaar mit Verbindungen und Zugängen, laufende Überwachung und Konfliktschutz; keine atomaren Transaktionen zwischen Rechnern oder automatische Konfliktzusammenführung |
+| Arbeitsbereichssync | Verschlüsseltes Masterkey-/Speicherpaar mit Verbindungen und Zugängen, automatische Übernahme im Hintergrund mit verschlüsselter Sicherung verdrängter lokaler Stände; laufende Dateiaktionen bleiben geschützt; keine atomaren Transaktionen zwischen Rechnern oder automatische Zusammenführung einzelner Felder |
 | Updates | Installer, Release/Beta und versionierte Vollpakete je Plattform/Prozessor; Windows unsigniert, Mac ab Beta 12 mit Developer ID signiert und Apple-notarisiert |
 
 Die automatischen Prüfungen verwenden isolierte Profile und synthetische Daten. Sie prüfen echte lokale Dateioperationen, Verschlüsselung, Editor-Konflikte, UI-Handler und Remoteprotokoll-/Fensterintegration. Sie greifen nicht auf persönliche Passwörter oder unbekannte Produktivserver zu.

@@ -36,9 +36,13 @@ Im Zugangstresor die Option deaktivieren, um die Freigabe zu entfernen. **Sperre
 3. Dort **Importieren** wählen und das Paar mit demselben Masterpasswort öffnen.
 4. Änderungen an Verbindungen und Zugangsdaten werden im gemeinsamen Speicher gespeichert.
 
-Die aktive Datei wird laufend überwacht: Dateiwächter mit regelmäßiger Prüfung, auch bei verpassten Ereignissen. Änderungen werden authentifiziert. Im Leerlauf lädt die App neue Daten; bei offenen Dialogen, Bearbeitungen oder Transfers erscheint **Aktuellen Stand laden**. Geänderte Anmeldedaten trennen betroffene Sitzungen. Ein geänderter Masterkey sperrt den Arbeitsbereich und hebt die bisherige Gerätefreigabe auf.
+Die aktive Datei wird laufend überwacht: Dateiwächter mit regelmäßiger Prüfung, auch bei verpassten Ereignissen. Ab Beta 15 übernimmt die App gültige Änderungen automatisch im Hintergrund. Neue Verbindungen erscheinen; geänderte Namen und Zugänge werden aktualisiert; entfernte Verbindungen verschwinden. Offene Dialoge und ungespeicherte Editorinhalte verhindern die Aktualisierung nicht. Ein bereits geöffneter Änderungsdialog darf einen neueren Stand nicht überschreiben und zeigt bei einem veralteten Speicherversuch einen Hinweis.
 
-Vor jedem Speichern werden die eingelesenen Dateihashes verglichen. Veraltete Schreibversuche werden blockiert. Gleichzeitige Änderungen benötigen eine ausdrückliche Entscheidung; eine automatische Zusammenführung gibt es nicht. Cloudanbieter können verzögert synchronisieren oder eigene Konfliktkopien erzeugen. Die App ist keine verteilte Datenbank und garantiert keine atomaren Schreibvorgänge zwischen mehreren Rechnern. Bei Konflikten zuerst alle Fassungen sichern und die gewünschte Datei auswählen.
+Unveränderte Sitzungen bleiben aktiv. Geänderte oder entfernte Verbindungsziele und Zugangsdaten trennen nur die betroffenen Sitzungen. Falls dafür laufende Dateiaktionen beendet werden müssten, wartet die App bis zu deren Abschluss und übernimmt die Änderung anschließend selbstständig. Der Dateizugriff bleibt in dieser Zeit verfügbar. Bei entfernten oder geänderten Serverzielen bleiben offene Editorinhalte erhalten; automatischer Rückupload wird deaktiviert. Über **Speichern unter** lassen sich die Dateien lokal sichern.
+
+Unvollständige, vorübergehend fehlende oder ungültige Cloud-Dateien werden erneut geprüft; bis dahin bleiben die zuletzt gültigen Daten für Dateioperationen nutzbar. Änderungen am Tresor können erst wieder gespeichert werden, wenn ein gültiger aktueller Stand verfügbar ist. Ein gültig geänderter Masterkey sperrt den Arbeitsbereich und hebt die bisherige Gerätefreigabe auf; diese Sicherheitsgrenze bleibt bestehen.
+
+Vor jedem Speichern werden die eingelesenen Dateihashes verglichen. Veraltete Schreibversuche werden blockiert. Bei gleichzeitigen gültigen Ständen übernimmt die App automatisch den Cloudstand und legt die verdrängte lokale Fassung verschlüsselt unter `Workspace.zstorage.history/before-sync-….zstorage` ab. Es gibt keine automatische Zusammenführung einzelner Felder. Ältere Cloud-Zwischenstände überschreiben einen bereits neueren geladenen Stand nicht. Cloudanbieter können verzögert synchronisieren oder eigene Konfliktkopien erzeugen. Die App ist keine verteilte Datenbank und garantiert keine atomaren Schreibvorgänge zwischen mehreren Rechnern. Konfliktkopien des Cloudanbieters werden nicht ohne Auswahl importiert; verschlüsselte Verlaufskopien zusammen mit dem passenden Masterkey sichern.
 
 `.bak` und `.history/*.zstorage` enthalten verschlüsselte Sicherungen. Die Migration legt eine zusätzliche verschlüsselte `.zbackup` mit der bisherigen lokalen Konfiguration an, geschützt durch den Masterkey des damals aktiven Arbeitsbereichs. Ursprüngliche externe Backups bleiben bestehen.
 
@@ -47,3 +51,13 @@ Vor jedem Speichern werden die eingelesenen Dateihashes verglichen. Veraltete Sc
 Im Zugang **Durchsuchen…** wählen. OpenSSH-/PEM-Dateien oder Dateien ohne Endung wie `id_ed25519` lassen sich auswählen. Der Inhalt wird gemeinsam verschlüsselt gespeichert und bleibt ohne ursprüngliche Datei verwendbar. Bei der Migration fehlende Dateien können nachträglich neu zugeordnet werden. Maximale Schlüsseldateigröße: 4 MB.
 
 Weiter: [Arbeitsbereiche](Arbeitsbereiche-und-Tabs) · [Cloudspeicher](Cloud-und-Netzwerk) · [Daten und Sicherheit](Daten-und-Sicherheit)
+
+## Passwörter beim Verbinden
+
+Ein Profil kann unter **Verbindung bearbeiten → Zugang aus dem Tresor** einen vorhandenen Zugang verwenden. Eine neue Auswahl übernimmt dessen Benutzernamen. Ein abweichender Benutzer kann anschließend eingetragen werden. SSH-Schlüssel werden einschließlich des im Tresor gespeicherten Schlüsselinhalts und der Passphrase verwendet.
+
+Ohne zugewiesenen Zugang erscheint beim Verbinden eine Anmeldung: vorhandenen Tresorzugang wählen oder Benutzer und Passwort eingeben. **Zugang verschlüsselt im Tresor speichern** ist standardmäßig ausgeschaltet. Ohne Speicherung bleibt die Eingabe nur im Arbeitsspeicher des entsperrten Arbeitsbereichs; Sperren, Arbeitsbereichswechsel und App-Ende verwerfen sie. Auch beim Anlegen eines Profils ist ein optionales Passwort mit Speichercheckbox möglich.
+
+Beim Anmelden wird ein neues Passwort erst nach erfolgreicher SSH-Anmeldung gespeichert. Das Speichern beziehungsweise Zuordnen eines Zugangs benötigt die normale manuelle Masterpasswort-Freigabe; die Checkbox umgeht sie nicht. Das Bearbeiten eines Profils mit aktivierter Speichercheckbox speichert die ausdrücklich konfigurierten Daten direkt.
+
+SSH und SFTP unterstützen Passwort und Keyboard Interactive für eindeutige Passwortabfragen. Zusätzliche Einmalcodes und andere interaktive Faktoren werden nicht mit dem gespeicherten Passwort beantwortet. Nach einer abgelehnten SSH-Anmeldung erscheint beim nächsten Versuch wieder die Zugangsauswahl. Private Schlüssel ohne verfügbaren Inhalt werden mit einer verständlichen Fehlermeldung abgewiesen.
