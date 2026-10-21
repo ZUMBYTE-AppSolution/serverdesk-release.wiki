@@ -11,7 +11,7 @@ ServerDesk verwendet ausschließlich GitHub Releases aus dem öffentlichen Repos
 | Release | Stabile Versionen ohne Vorabversionssuffix | `releases.win-release.json` |
 | Beta | Als Prerelease veröffentlichte Vorabversionen | `releases.win-beta.json` |
 
-Eine Beta verwendet standardmäßig Beta. Unter **Updates & Versionen** lässt sich die Auswahl ändern. Enthält ein Kanal keine Veröffentlichung, zeigt die App dies an; sie installiert nicht automatisch etwas aus dem anderen Kanal. Versionen werden semantisch geordnet: `beta.10` folgt auf `beta.2`.
+Eine Beta verwendet standardmäßig Beta. Unter **Einstellungen → Updates & Versionen** lässt sich die Auswahl ändern. Enthält ein Kanal keine Veröffentlichung, zeigt die App dies an; sie installiert nicht automatisch etwas aus dem anderen Kanal. Versionen werden semantisch geordnet: `beta.10` folgt auf `beta.2`.
 
 ## Prüfen und installieren
 

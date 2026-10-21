@@ -35,3 +35,7 @@ Verfügbar sind Name, Größe, Typ, Änderungsdatum, Erstelldatum, Rechte, Owner
 Weiter: [Archive](Archive) · [SFTP-Rechte](SFTP-Rechte) · [Tabs](Arbeitsbereiche-und-Tabs)
 
 Im kompakten Dateikontextmenü sind **Öffnen**, **Neu**, **Übertragen** und **Archiv** als Untermenüs angeordnet. Kopieren, Ausschneiden, Einfügen, Umbenennen und Löschen sind direkt erreichbar. Die untere Leiste enthält eigene Tabs für [Transfers, Terminal und Aktivität](Terminal-und-Transfers).
+
+## Navigation und Sidebar
+
+Die Hauptansichten liegen ausschließlich in den oberen Tabs **Explorer**, **Server & Computer** und **Remote Desktop**. Kategorien der Sidebar lassen sich am Punktgriff frei anordnen. Datenträger, Netzlaufwerke und Cloudspeicher können auch als eigene Kategorien über Favoriten stehen. Die Reihenfolge wird gespeichert. Details: [Einstellungen](Einstellungen).

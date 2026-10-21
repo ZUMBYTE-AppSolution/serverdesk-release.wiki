@@ -1,6 +1,6 @@
 # Lizenzen und Komponenten
 
-**Über ServerDesk → Lizenzen ansehen** öffnet ein eigenes, vergrößerbares Fenster innerhalb der App. Es zeigt die ServerDesk-Lizenz und Drittkomponenten mit Versionsangabe, Lizenzkennung, Originaltexten und Projektlink. Nach Namen, Lizenz oder Urheber suchen und nach Kategorien filtern. Die Texte sind markierbar und über **Text kopieren** vollständig kopierbar. Bei mehreren Hinweisen den gewünschten Text über die Dateiauswahl öffnen.
+**Einstellungen → Über ServerDesk → Lizenzen ansehen** öffnet ein eigenes, vergrößerbares Fenster innerhalb der App. Es zeigt die ServerDesk-Lizenz und Drittkomponenten mit Versionsangabe, Lizenzkennung, Originaltexten und Projektlink. Nach Namen, Lizenz oder Urheber suchen und nach Kategorien filtern. Die Texte sind markierbar und über **Text kopieren** vollständig kopierbar. Bei mehreren Hinweisen den gewünschten Text über die Dateiauswahl öffnen.
 
 Die Ansicht folgt Dark beziehungsweise Light Mode. Originaltexte bleiben in ihrer ursprünglichen Sprache. Sie werden lokal gelesen; nur ein bewusster Klick auf **Projektseite** öffnet den Browser.
 
