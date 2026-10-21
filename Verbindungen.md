@@ -42,3 +42,11 @@ Der Status erscheint rechtsbündig und vertikal mittig in Seitenleiste, Systemli
 SFTP und FTP werden anhand des tatsächlichen Clients geprüft; RDP/VNC und SSH melden ihren Sitzungszustand. Bei WebDAV und SMB bedeutet grün eine erfolgreiche Dateioperation beziehungsweise erreichbare Freigabe. Spätere Fehler werden beim nächsten Zugriff sichtbar. Es handelt sich nicht um eine allgemeine Ping- oder Verfügbarkeitsüberwachung aller gespeicherten Hosts.
 
 Weiter: [LAN-/WLAN-Suche](Netzwerksuche) · [Zugangstresor](Zugangstresor) · [Remote Desktop](Remote-Desktop) · [SFTP-Rechte](SFTP-Rechte)
+
+## SSH-Anmeldung am Mac
+
+Für SSH und SFTP den kurzen Benutzernamen des macOS-Kontos verwenden. Im Mac-Terminal zeigt `id -un` den passenden Namen. Der Server muss die ausgewählte Anmeldung zulassen und das Konto für die entfernte Anmeldung freigeben.
+
+`Permission denied (keyboard-interactive)` bedeutet, dass der Server die Anmeldung abgelehnt hat. „Keyboard Interactive“ ist das verwendete SSH-Anmeldeverfahren. Ab Beta 16 öffnet ServerDesk nach einer abgelehnten Anmeldung unmittelbar die Zugangsauswahl mit leerem Passwortfeld. Einen passenden Tresorzugang wählen oder das Benutzerpasswort erneut eingeben. Auch nach einem abgelehnten SSH-Schlüssel lässt sich so eine Passwortanmeldung auswählen. Die Passphrase des privaten Schlüssels wird nicht als Benutzerpasswort verwendet.
+
+Ohne aktivierte Speicheroption gelten korrigierte Anmeldedaten nur für die Sitzung; bestehende Tresoreinträge werden nicht überschrieben. Das Speichern verlangt eine erfolgreiche Anmeldung und die Masterfreigabe. Passwortänderungsdialoge, Einmalcodes und gemischte Mehrfaktorabfragen werden nicht automatisch beantwortet; dafür einen vom Server zugelassenen unterstützten Zugang verwenden.
