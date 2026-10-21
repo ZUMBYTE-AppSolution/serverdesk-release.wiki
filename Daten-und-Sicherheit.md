@@ -20,7 +20,8 @@ Ab Beta 7 kann eine sechsstellige App-PIN für Auto-Lock eingerichtet werden. Di
 | Arbeitsbereich | Eigenes `.zmasterkey` / `.zstorage`-Paar; lokal, externer Datenträger oder Sync-Ordner |
 | Gerätefreigabe (optional) | Lokal `device-unlock.json`, unter Windows DPAPI für aktuelles Benutzerkonto |
 | Verschlüsselte Sicherungen | `.zstorage.bak`, `.zstorage.history`, einmalige `migration-….zbackup` |
-| Editor-/Transfercache | Lokale Arbeitsdateien im temporären Bereich |
+| Editor-Arbeitskopien | `%LOCALAPPDATA%\Zumbyte\ServerDesk\EditorCache` |
+| Downloads | Direkt im gewählten Zielordner; unvollständige Dateien mit Kennzeichnung |
 | Serverbackup | `.zumbyte-backup-…` beim erfolgreichen Rückupload |
 | Updateverlauf | `update-history.log`, keine Passwortprotokollierung |
 
@@ -32,7 +33,7 @@ Die Umstellung schützt lokale und externe Arbeitsbereichsdateien gleichermaßen
 
 ## Netzwerk
 
-Verbindungen gehen an die vom Benutzer eingetragenen Server. Die Updateprüfung ruft die öffentliche GitHub-API und Releaseassets des offiziellen Repositorys ab. Support-, Website- und Datenschutzlinks öffnen einen Browser. Cloud-Synchronisierung übernimmt ein installierter Anbieterclient; ServerDesk meldet sich nicht selbst bei Apple, Microsoft, Google oder Dropbox an.
+Verbindungen gehen an die vom Benutzer eingetragenen Server. Die Updateprüfung ruft die öffentliche GitHub-API und Releaseassets des offiziellen Repositorys ab. Support-, Website- und Datenschutzlinks öffnen einen Browser. Direkte Cloudkonten werden auf Wunsch in ServerDesk angemeldet: Microsoft, Google und Dropbox über Browser-OAuth, Apple über Apple Account und Zwei-Faktor-Bestätigung, Nextcloud über Browser-Freigabe. Anbieter und GitHub erhalten die für Anmeldung, Datenzugriff oder Updateprüfung erforderlichen Verbindungsdaten. Bei lokalen Sync-Ordnern übernimmt der installierte Anbieterclient die Synchronisierung.
 
 Die optionale LAN-/WLAN-Suche kontaktiert nach **Suche starten** den ausgewählten lokalen IPv4-Bereich auf RDP-/VNC-Ports und fragt bei bestätigten Diensten gegebenenfalls Reverse-DNS ab. Sie überträgt keine Zugangsdaten und ist keine Anmeldung. Bereich, Adapter und Protokolle sind sichtbar auswählbar; die Suche lässt sich abbrechen. Einzelheiten unter [Netzwerksuche](Netzwerksuche).
 

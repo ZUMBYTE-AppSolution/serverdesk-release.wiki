@@ -1,6 +1,6 @@
 # Zumbyte - ServerDesk
 
-ServerDesk ist ein nativer Dateimanager mit zwei Bereichen, Arbeitsbereichen, Verbindungstabs, Codeeditor und Zugangstresor. Diese Dokumentation beschreibt den tatsächlichen Windows-Beta-Build. Geplante Funktionen sind ausdrücklich als offen markiert.
+ServerDesk ist ein nativer Dateimanager mit zwei Bereichen, Arbeitsbereichen, Verbindungstabs, Codeeditor und Zugangstresor. Hier erfährst du, wie du Verbindungen einrichtest, Dateien überträgst und deine Zugangsdaten schützt. Beginne mit der Installation oder wähle das passende Thema.
 
 ## Einstieg
 

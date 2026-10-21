@@ -41,3 +41,9 @@ Den Kanal prüfen. Release kann zunächst leer sein, während Beta bereits verö
 ## Fehler melden
 
 Unter [GitHub Issues](https://github.com/ZUMBYTE-AppSolution/serverdesk-release/issues) Version, Windows-Version, betroffene Funktion, Schritte und bereinigte Fehlermeldung nennen. Passwörter, Masterpasswörter, private Schlüssel, interne Hosts und vertrauliche Dateiinhalte aus Screenshots und Protokollen entfernen.
+
+## Download nicht am gewünschten Ort
+
+Ab Beta 9 schreiben Downloads direkt in den gewählten Zielordner. In der Transferliste zeigt der Tooltip den vollständigen Zielpfad; bei lokalen Transfers im Kontextmenü **Zielordner öffnen** wählen. Beim Ablegen im Windows-Explorer bestimmt dessen Zielordner den Speicherort.
+
+Ältere Versionen haben ausgehende Remote-Dateien vor dem Ablegen unter `%TEMP%\ZumbyteExplorer-Downloads` bereitgestellt. Falls ein solcher Drop abgebrochen wurde, kann die bereits geladene Kopie dort liegen. Prüfe Namen und Vollständigkeit, bevor du sie an den gewünschten Ort verschiebst. ServerDesk entfernt diese vorhandenen Dateien nicht automatisch.

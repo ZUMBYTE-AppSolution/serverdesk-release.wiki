@@ -11,8 +11,8 @@ Diese Liste grenzt vorhandene Funktionen von geplanten Erweiterungen ab. Sie ist
 | Netzwerksuche | Aktive LAN-/WLAN-Adapter, lokale IPv4-Netze mit höchstens 1024 Adressen je Suche; RDP 3389, VNC 5900–5905; keine IPv6-, Internet- oder beliebigen Portscans |
 | Tabs | Explorer-/Verbindungstab pro Zusatzfenster; Editor bündelt mehrere Dateitabs im eigenen Fenster; untere Bereiche auch separat. Vorhandene Live-Ansichten bleiben erhalten |
 | Terminal | Lokale ConPTY-PowerShell und interaktive SSH-PTY mit verwalteter VT-Emulation; Kompatibilität komplexer TUI-Programme ist programmabhängig |
-| Transfers | Reale Fortschritts-/Byteanzeigen; noch kein Pausieren/Fortsetzen oder Wiederaufnahme abgebrochener Transfers |
-| Dateidrops | Native API und interne Übertragung; vollständiger Desktop-Rundweg nicht mit allen Anwendungen geprüft |
+| Transfers | Aufklappbare Ordner mit Gesamtgröße, Fortschritt, Tempo/Restzeit und Pause/Fortsetzen/Stoppen je Datei/Ordner; keine Wiederaufnahme nach App-Neustart |
+| Dateidrops | Direkte Zielübertragung und Windows-Dateistreams ohne vollständige TEMP-Zwischenkopie; andere Zielanwendungen können vom Windows-Explorer abweichen |
 | Archive | Lokal ZIP/TAR/TAR.GZ/GZ; kein RAR/7z, keine verschlüsselten Archive |
 | Cloud | Direkte rclone-Konten für OneDrive/Google Drive/Dropbox und iCloud mit 2FA; Nextcloud Browser-Login V2 und HTTPS-WebDAV; externe Kontoanmeldungen noch nicht praktisch geprüft, kein S3 |
 | SMB | Betriebssystemfreigaben und Systemanmeldung; keine separate SMB-Anmeldung durch den Tresor |

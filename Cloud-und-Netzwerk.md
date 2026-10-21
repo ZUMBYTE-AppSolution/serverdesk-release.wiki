@@ -18,7 +18,7 @@ Bei erweitertem Datenschutz kann Apple die Freigabe des Webzugriffs auf einem ve
 
 ## Lokale iCloud- und andere Sync-Ordner
 
-Die lokale iCloud-Karte bleibt als Alternative verfügbar. **Ordner auswählen** beziehungsweise das Einstellungsicon wählt den vorhandenen Ordner; **Durchsuchen** öffnet ihn als Dateitab. Anmeldung, Platzhalter, Hintergrundsync und Nachladen übernimmt hier iCloud für Windows beziehungsweise das Betriebssystem. Auch vorhandene OneDrive-, Dropbox- oder Google-Drive-Ordner lassen sich lokal öffnen.
+Ein gefundener lokaler iCloud-Drive-Ordner wird **nicht automatisch** eingebunden. Beim normalen App-Start fragt ServerDesk nach: **Einbinden** oder **Nicht einbinden**. Die Entscheidung bleibt auf diesem Gerät gespeichert; Schließen der Rückfrage verschiebt die Entscheidung. Bereits früher selbst ausgewählte Ordner bleiben erhalten. Entfernen über den Sidebar-Rechtsklick; später wieder über **Ordner auswählen** einbinden. Die lokale iCloud-Karte bleibt als Alternative verfügbar. **Ordner auswählen** beziehungsweise das Einstellungsicon wählt den vorhandenen Ordner; **Durchsuchen** öffnet ihn als Dateitab. Anmeldung, Platzhalter, Hintergrundsync und Nachladen übernimmt hier iCloud für Windows beziehungsweise das Betriebssystem. Auch vorhandene OneDrive-, Dropbox- oder Google-Drive-Ordner lassen sich lokal öffnen.
 
 Ein Arbeitsbereichs-Masterkey-/Speicherpaar kann in einem synchronisierten lokalen Ordner liegen und auf weiteren Systemen importiert werden. Direkte Cloudprofile sind Dateizugänge, kein Hintergrund-Sync-Client für diesen Tresor. Siehe [Zugangstresor](Zugangstresor).
 
@@ -36,6 +36,8 @@ Eine Windows-Freigabe per UNC-Pfad wie `\\nas\daten` oder als verbundenes Laufwe
 
 Profile bieten **Öffnen**, **Bearbeiten** und **Entfernen**, ebenso das Sidebar-Kontextmenü. Dateien über die beiden Explorer-Bereiche und Transferfunktionen verwalten. Vorhandene Ziele werden nicht still überschrieben. Anbieterberechtigungen, API-Limits und Netzwerkfehler können Aktionen verhindern. Entfernen eines Profils löscht keine Cloud-Dateien und widerruft nicht automatisch die Anbieterfreigabe.
 
-Echte externe Cloudkonten wurden noch nicht angemeldet. Geprüft sind lokale Roundtrips über den tatsächlichen Cloud-Kern sowie Nextcloud-Protokollantworten in einer isolierten Testumgebung. Ein Mac-Paket und S3 stehen noch aus.
+Ab Beta 9 korrigiert der mitgelieferte iCloud-Kern einen stillen Lösch-Erfolg bei fehlender optionaler Dateikennung. Löschungen zeigen **Lösche …** und werden anschließend auf tatsächliches Verschwinden geprüft. Bei verzögerter Bestätigung bleibt eine klare Meldung; ein bestehender Eintrag wird nicht vorschnell ausgeblendet. Ein langsamer Anbieter kann weiterhin Wartezeit oder erneute Anmeldung erfordern.
+
+Echte externe Cloudkonten wurden in der automatischen Prüfung noch nicht angemeldet. Geprüft sind lokale Roundtrips über den tatsächlichen Cloud-Kern sowie Nextcloud-Protokollantworten in einer isolierten Testumgebung. Ein Mac-Paket und S3 stehen noch aus.
 
 Weiter: [Verbindungen](Verbindungen) · [Lizenzen](Lizenzen) · [Fehlerbehebung](Fehlerbehebung)

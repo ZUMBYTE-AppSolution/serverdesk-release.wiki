@@ -8,6 +8,12 @@ Textdateien öffnen immer im **eigenen Codeeditor-Fenster**. Mehrere Dateien ers
 
 Unter **Sitzung** eine Dateiliste als `.zedsession` speichern oder öffnen. Die Sitzung gehört zum jeweiligen Arbeitsbereich. **Letzte Dateien beim Start wieder öffnen** steuert die Wiederherstellung der gespeicherten Tabs; fehlende lokale Dateien werden beim Import übersprungen. Eine Sitzung enthält Dateipfade und Tabdaten, keine Kopie des Dateiinhalts und keine Passwörter. Ungespeicherte Texte vor regulärem Beenden sichern.
 
+## Ohne Hauptapp verwenden
+
+Windows bietet kaskadiert **ServerDesk Editor → Mit ServerDesk Editor öffnen** für Dateien sowie **ServerDesk Editor → Neue Datei mit ServerDesk Editor** in Ordnern und auf deren Hintergrund. Unter Windows 11 stehen diese klassischen Einträge gegebenenfalls unter **Weitere Optionen anzeigen**. Die Einträge sind in den App-Einstellungen abschaltbar; Installation/Update erneuern aktive Einträge, Deinstallation entfernt sie.
+
+Der lokale Editor läuft ohne Hauptfenster, Serververbindung und Masterpasswort. Er verwendet ein getrenntes lokales Profil und kann darüber keine gesperrten Arbeitsbereiche oder Server-Caches freigeben. Weitere Dateiaufrufe werden als Tabs in diese Editorinstanz geleitet. Speichern unter, Schriftwahl, Dateiüberwachung und lokale Sitzungen bleiben verfügbar. Neue Dateien aus dem Ordner-Kontextmenü werden erst beim Speichern an den gewünschten Ort geschrieben.
+
 ## Schrift und Bearbeitung
 
 Die Werkzeugleiste enthält eine **Schriftartauswahl** und ein **Dropdown mit den Zahlen 8 bis 36** für die Schriftgröße. Alternativ Strg+Mausrad verwenden. Die Auswahl gilt für alle Editor-Tabs und bleibt gespeichert; Cursor und Inhalt bleiben erhalten. Unter Ansicht Zeilenumbruch, Zeilennummern sowie Leerzeichen-/Tabdarstellung wählen.

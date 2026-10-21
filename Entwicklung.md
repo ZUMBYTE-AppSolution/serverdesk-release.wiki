@@ -1,13 +1,11 @@
-# Transparenz, Lizenz und Qualitätsprüfung
+# Produkt und Lizenz
 
-ServerDesk ist proprietäre Software von **Zumbyte - AppSolution**. Das öffentliche Repository enthält README, Lizenz, Dokumentationsbilder und fertige Pakete; dieses Wiki dokumentiert die Bedienung. Der Quellcode wird privat verwaltet. Bauanleitungen werden nicht veröffentlicht.
+**Zumbyte - ServerDesk** ist eine Anwendung von **Zumbyte - AppSolution** für Dateien, Serververbindungen und geschützte Arbeitsbereiche.
 
-Ohne vorherige ausdrückliche schriftliche Freigabe ist die Übernahme, Änderung, Weitergabe, kommerzielle Verwertung oder Kompilierung des eigenen ServerDesk-Quellcodes untersagt. Das gilt ebenso für geschützte Codeschnipsel und abgeleitete Tools. Rechte an Drittkomponenten sowie zwingende gesetzliche und GitHub-Plattformrechte bleiben unberührt.
+Offizielle Downloads und Versionshinweise findest du unter [Releases](https://github.com/ZUMBYTE-AppSolution/serverdesk-release/releases). Das [Benutzerhandbuch](Home) erklärt Einrichtung und Bedienung. Die aktuelle Ausgabe ist eine Windows-x64-Beta; bekannte Einschränkungen stehen unter [Beta-Grenzen](Beta-Grenzen).
 
-Die vollständigen Bedingungen stehen in der [Lizenz](https://github.com/ZUMBYTE-AppSolution/serverdesk-release/blob/main/LICENSE). Das Programm enthält weiterhin Herkunfts- und Lizenznachweise seiner Drittkomponenten.
+ServerDesk ist proprietäre Software. Der Quellcode wird nicht öffentlich bereitgestellt. Die vollständigen Bedingungen stehen in der [Lizenz](https://github.com/ZUMBYTE-AppSolution/serverdesk-release/blob/main/LICENSE). Bedingungen mitgelieferter Drittkomponenten bleiben unberührt und lassen sich direkt unter **Über ServerDesk → Lizenzen ansehen** lesen.
 
-Offizielle Pakete werden ausschließlich lokal erstellt. Vor einer Veröffentlichung werden Dateioperationen, Oberfläche, Tresormigration, Sicherheitsabläufe und Remotesitzungen in isolierten Prüfprofilen geprüft. Veröffentlichte Pakete besitzen SHA256-Prüfsummen. Eine erfolgreiche Paketprüfung ersetzt keinen Nachweis für jede beliebige Serverkonfiguration oder ein noch nicht geprüftes Betriebssystem.
+[Support](https://www.zumbyte.de/support/) · [Datenschutz](https://www.zumbyte.de/datenschutz/) · [Impressum](https://www.zumbyte.de/impressum/)
 
-Weiter: [Installation](Installation) · [Daten und Sicherheit](Daten-und-Sicherheit) · [Beta-Grenzen](Beta-Grenzen)
-
-[Lizenzen & Komponenten direkt in der App ansehen](Lizenzen).
+© 2026 Zumbyte - AppSolution | [www.zumbyte.de](https://www.zumbyte.de/)
