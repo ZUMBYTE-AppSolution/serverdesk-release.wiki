@@ -61,3 +61,15 @@ Ohne zugewiesenen Zugang erscheint beim Verbinden eine Anmeldung: vorhandenen Tr
 Beim Anmelden wird ein neues Passwort erst nach erfolgreicher SSH-Anmeldung gespeichert. Das Speichern beziehungsweise Zuordnen eines Zugangs benötigt die normale manuelle Masterpasswort-Freigabe; die Checkbox umgeht sie nicht. Das Bearbeiten eines Profils mit aktivierter Speichercheckbox speichert die ausdrücklich konfigurierten Daten direkt.
 
 SSH und SFTP unterstützen Passwort und Keyboard Interactive für eindeutige Passwortabfragen. Zusätzliche Einmalcodes und andere interaktive Faktoren werden nicht mit dem gespeicherten Passwort beantwortet. Nach einer abgelehnten SSH-Anmeldung erscheint beim nächsten Versuch wieder die Zugangsauswahl. Private Schlüssel ohne verfügbaren Inhalt werden mit einer verständlichen Fehlermeldung abgewiesen.
+
+## Hostgruppen und Untergruppen
+
+Ab Beta 17 erscheinen Verbindungen nach Host sortiert – in der Seitenleiste, der Serverübersicht, Remote Desktop, im Zugangstresor und bei der Auswahl und Verknüpfung von Zugängen. Bestehende Gruppen werden als Untergruppen des jeweiligen Hosts angezeigt. Benutzernamen, Ports, Protokolle und Verbindungsnamen bleiben je Profil erhalten. Cloud- und Speicherprofile bleiben unter Speicher.
+
+Im Profil steht dafür **Untergruppe** zur Verfügung. `Administration/root` erzeugt zwei Ebenen unter dem Host; `Benutzer/Andreas` einen separaten Zweig. Leer oder `Allgemein` zeigt das Profil direkt unter dem Host. Bis zu acht Ebenen sind möglich. Per Rechtsklick auf ein Profil oder eine Gruppe öffnet **Untergruppe zuweisen …** die geschützte Zuordnung. Bei einer Gruppe werden deren ausgewählte Verbindungen in den angegebenen Pfad eingeordnet. Dadurch ändern sich weder Zieladresse noch Benutzer, Port oder Zugangsdaten. Die Zuordnung liegt verschlüsselt im Arbeitsbereich und wird zwischen Geräten übernommen.
+
+Host- und Untergruppen lassen sich einzeln aufklappen; der Zustand wird auf diesem Gerät pro Arbeitsbereich gespeichert. Über das Host-Kontextmenü können neue Verbindungen mit vorbelegter Adresse angelegt werden. Verbinden, Trennen, Bearbeiten und Favoriten bleiben auch für Gruppen verfügbar.
+
+Ein Tresorzugang, den mehrere Verbindungen oder Hosts verwenden, erscheint unter jedem passenden Host und jeder zugehörigen Untergruppe. Dabei wird der Zugang nicht vervielfältigt. Unverknüpfte Zugänge stehen unter **Noch keinem Host zugeordnet**. **Zugang auswählen** bietet eine Suche nach Host, Gruppe, Zugang, Benutzer, Protokoll und Port. Eine Gruppierung ersetzt keine serverseitige SSH-Freigabe: Der öffentliche Anmeldeschlüssel muss zum Zielkonto gehören und dort zugelassen sein; der angezeigte Fingerabdruck des SSH-Hosts ist davon getrennt.
+
+Hostnamen werden bezüglich Groß-/Kleinschreibung, Ports und URL-/UNC-Schreibweise normalisiert. Unterschiedliche DNS-Aliase und IP-Adressen werden nicht automatisch zusammengelegt. Remote Desktop zeigt weiterhin ausschließlich RDP und VNC.
