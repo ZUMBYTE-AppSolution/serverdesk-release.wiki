@@ -4,6 +4,7 @@
 - [Installation](Installation)
 - [Explorer](Explorer)
 - [Arbeitsbereiche & Tabs](Arbeitsbereiche-und-Tabs)
+- [Workspace auf NAS / Netzlaufwerk](Workspace-auf-NAS-und-Netzlaufwerk)
 - [Verbindungen](Verbindungen)
 - [LAN-/WLAN-Suche](Netzwerksuche)
 - [Terminal & Transfers](Terminal-und-Transfers)

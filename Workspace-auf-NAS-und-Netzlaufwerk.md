@@ -1,0 +1,55 @@
+# Arbeitsbereich auf NAS oder Netzlaufwerk
+
+Ab Beta 21 führt **Einstellungen → Arbeitsbereiche → NAS & Netzlaufwerk → SMB / Netzlaufwerk einrichten** durch die Einrichtung. Dort kann auch nach **SMB-/NFS-Servern im lokalen LAN oder WLAN** gesucht werden. Für einen gemeinsamen Workspace empfiehlt sich eine dauerhaft erreichbare SMB-Freigabe.
+
+## Erstes Gerät einrichten
+
+1. Auf dem NAS eine Freigabe mit einem Ordner wie `Zumbyte/Serverdesk` bereitstellen. Der verwendete Benutzer benötigt Lese-, Schreib-, Erstell- und Umbenennrechte. Der Server muss Dateisperren und atomare Umbenennungen unterstützen.
+2. Die Freigabe zuerst im Betriebssystem verbinden. Unter Windows im Explorer `\\NAS\Freigabe` öffnen oder ein Netzlaufwerk mit Wiederverbindung bei der Anmeldung einrichten. Unter macOS im Finder **Gehe zu → Mit Server verbinden** (`⌘K`) und `smb://NAS/Freigabe` verwenden. Die Anmeldung kann im jeweiligen System gespeichert werden.
+3. In ServerDesk den vorhandenen Arbeitsbereich entsperren. Im Assistenten **Auf Netzlaufwerk verlagern** wählen und den verbundenen Zielordner auswählen.
+4. **Diesen Speicherort künftig für den Arbeitsbereich verwenden** aktiviert lassen. Eine bisherige direkte Cloudverknüpfung kann dabei entfernt werden, wenn künftig ausschließlich die Freigabe verwendet werden soll.
+5. ServerDesk legt einen Unterordner mit der Arbeitsbereichskennung an. Darin liegen `Masterkey.zmasterkey` und `Workspace.zstorage`. Beide Dateien bleiben durch das Masterpasswort geschützt.
+
+Das Verschieben des Workspace-Speichers verändert keine lokalen Dateien oder Serverdateien. Tabs und Fensteranordnung bleiben gerätespezifisch; Verbindungen, Zugänge, Gruppen und deren Reihenfolge stammen aus dem gemeinsamen geschützten Speicher.
+
+## Weitere Geräte hinzufügen
+
+Auf jedem weiteren Computer dieselbe Freigabe zuerst verbinden und anschließend **Arbeitsbereich importieren** wählen. Das **vorhandene Dateipaar** aus demselben Unterordner auswählen und mit demselben Masterpasswort entsperren. Keinen neuen Workspace im bestehenden Speicherordner erzeugen.
+
+Die Pfade dürfen sich unterscheiden: Unter Windows etwa `Z:\Zumbyte\Serverdesk\…`, unter macOS `/Volumes/Freigabe/Zumbyte/Serverdesk/…`. Entscheidend sind dieselben Dateien und dieselbe Arbeitsbereichskennung. Alle Geräte sollten dieselbe aktuelle ServerDesk-Version verwenden. Erweiterte Sperroptionen benötigen mindestens Beta 21.
+
+Die SMB-Anmeldung erfolgt vor dem Entsperren des Workspace. Dessen Zugangstresor kann die Freigabe, auf der sein eigener Masterkey liegt, nicht selbstständig anmelden.
+
+## Automatische Änderungen
+
+Ein zentraler Ereignisverteiler innerhalb der App ordnet Dateisystemsignale den betroffenen Arbeitsbereichen und Fenstern zu. Fenster mit demselben Dateipaar teilen sich eine Überwachung. Kurze Ereignisfolgen werden zusammengefasst; temporäre und fremde Dateien lösen keine Workspace-Aktualisierung aus.
+
+Wenn das Betriebssystem Änderungsereignisse für die Freigabe liefert, beginnt die Prüfung zeitnah. Zusätzlich läuft etwa alle **10 Sekunden** eine Hintergrundprüfung. Diese ist notwendig, weil SMB-/NFS-Server, Betriebssysteme und Netzunterbrechungen die Zustellung von Ereignissen beeinflussen können. Ein eigener ServerDesk-Dienst auf dem NAS ist nicht erforderlich. `inotify` gehört zu Linux; unter Windows und macOS nutzt die App die dortige Dateisystemüberwachung.
+
+Gültige Änderungen werden automatisch eingelesen: Profile kommen hinzu oder werden entfernt. Unveränderte Sitzungen bleiben bestehen. Änderungen an betroffenen Verbindungen warten auf laufende Dateiaktionen. Ein geänderter Masterkey erfordert erneut das Masterpasswort. Langsame Hintergrund-Lesezugriffe halten die interne Tresorsperre nicht während des Netzwerkzugriffs fest.
+
+## Ausfälle, gleichzeitige Änderungen und Sicherungen
+
+Bei unterbrochener Freigabe bleibt der geladene Stand erhalten. ServerDesk wiederholt die Prüfung und verhindert ein ungesichertes Überschreiben. Nach Wiederherstellung der Verbindung werden gültige Änderungen weiter verarbeitet. Die Freigabe muss beim nächsten App-Start wieder erreichbar sein, damit der Workspace entsperrt werden kann.
+
+Gleichzeitige Bearbeitungen können Konflikte erzeugen. Vor dem Speichern prüft ServerDesk den erwarteten Dateistand. Der Server muss die verwendeten Dateisperren tatsächlich durchsetzen; beliebige NAS- und NFS-Konfigurationen lassen sich dadurch nicht pauschal als konfliktfrei garantieren. Für die erste Einrichtung eine Profiländerung auf beiden Geräten ausprobieren und nacheinander bearbeiten.
+
+Akzeptierte geladene und lokal gespeicherte Stände werden zusätzlich als **verschlüsselte lokale Dateipaare** gesichert. Unter **Einstellungen → Arbeitsbereiche → Sicherungen wiederherstellen** stehen sie auch ohne direkte Cloudverknüpfung zur Verfügung. Zur Wiederherstellung werden eine manuelle Sicherheitsfreigabe und das Masterpasswort der gewählten Sicherung verlangt. Ohne Masterpasswort ist keine Wiederherstellung möglich.
+
+## SMB-/NFS-Suche
+
+Unter **Einstellungen → Speicher & Cloud → SMB / NFS suchen** oder im Workspace-Assistenten den LAN-/WLAN-Adapter und den lokalen IPv4-Bereich wählen. Die Suche beginnt erst mit **Suche starten** und lässt sich abbrechen. Standardmäßig wird höchstens der eigene `/24`-Abschnitt verwendet; maximal sind 1024 Adressen pro Suche möglich.
+
+Die App prüft SMB über TCP 445 durch eine SMB-2/3-Protokollverhandlung und NFS v3/v4 über TCP 2049 durch RPC-NULL-Anfragen. Es werden keine Passwörter ausprobiert und keine Dateien gelesen. Nur ein offener TCP-Port reicht nicht als Treffer. Firewalls, andere Ports, IPv6-only-Geräte oder ausschließlich UDP verwendende NFS-Dienste können eine Erkennung verhindern.
+
+Für SMB einen Freigabenamen angeben und das vorausgefüllte Verbindungsformular ergänzen. Alternativ den Server im Betriebssystem öffnen. Ein Gerät kann mehrere SMB-Freigaben besitzen.
+
+Unter Windows nutzt das SMB-Verbindungsprofil den gewählten Tresorzugang oder eine nur für die Sitzung eingegebene Anmeldung. Bei Bedarf die **Domäne** ergänzen; bereits vollständige Benutzernamen wie `NAS\Benutzer` oder `benutzer@domain` bleiben erhalten. Ist die Freigabe bereits mit dem richtigen Konto in Windows verbunden, im Profil **Vorhandene Windows-Anmeldung verwenden** aktivieren. Diese Wahl verwendet keine abweichenden Zugangsdaten aus dem Tresor.
+
+Windows erlaubt nicht für alle Freigaben desselben Servers gleichzeitig unterschiedliche Konten. Fehler **1219** weist auf einen solchen Konflikt hin. Den bereits angemeldeten Zugang verwenden oder die Anmeldung außerhalb von ServerDesk in Windows gezielt wechseln. ServerDesk trennt dafür keine vorhandenen Netzlaufwerke. Für einen auf dieser Freigabe liegenden Workspace muss die Betriebssystem-Anmeldung weiterhin schon vor dessen Entsperren bestehen.
+
+NFS wird als Dienst erkannt; Exportlisten werden nicht automatisch ausgelesen. Den benötigten Export im Betriebssystem einbinden und anschließend **Eingebundenen Ordner öffnen** wählen. Windows benötigt einen geeigneten NFS-Client; macOS besitzt NFS-Unterstützung. Für einen gemeinsamen Workspace über NFS zuvor Sperrverhalten, Zugriffsrechte und Umbenennen auf dem eigenen Server prüfen.
+
+Weiter: [Arbeitsbereiche & Tabs](Arbeitsbereiche-und-Tabs) · [Zugangstresor](Zugangstresor) · [Cloud & Netzwerk](Cloud-und-Netzwerk)
+
+Technische Grundlagen: [Dateisystemüberwachung](https://learn.microsoft.com/en-us/dotnet/api/system.io.filesystemwatcher?view=net-10.0), [SMB auf dem Mac verbinden](https://support.apple.com/guide/mac-help/connect-to-a-windows-computer-from-a-mac-mchlp1660/mac), [SMB-Verhandlung](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/e14db7ff-763a-4263-8b10-0c3944f52fc5), [RPC](https://www.rfc-editor.org/rfc/rfc5531.html).

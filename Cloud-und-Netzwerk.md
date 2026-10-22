@@ -1,5 +1,7 @@
 # Netzlaufwerke und Cloudspeicher
 
+Ab Beta 21: [SMB-/NFS-Suche und Workspace auf NAS / Netzlaufwerk einrichten](Workspace-auf-NAS-und-Netzlaufwerk).
+
 Unter **Speicher → Netzwerk & Cloud** direkte Konten verbinden oder lokale Sync-Ordner öffnen. Alle Cloudprofile bleiben ausschließlich unter **Speicher**. WebDAV und SMB werden automatisch zugeordnet; bei SFTP/FTP/FTPS im Profil **Speicher · Cloud / Netzlaufwerk** wählen.
 
 ## OneDrive, Google Drive und Dropbox

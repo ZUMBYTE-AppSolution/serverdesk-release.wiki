@@ -36,6 +36,6 @@ Beim Wiederherstellen abgekoppelter Fenster werden Position und Größe verwende
 
 Jeder Arbeitsbereich besitzt einen eigenen Masterkey, verschlüsselten Speicher und eigene Verbindungen. Beim Start und jedem Wechsel wird das Masterpasswort abgefragt, sofern die optionale Gerätefreigabe nicht gespeichert wurde. Falsches Passwort oder Abbrechen belässt den bisherigen Arbeitsbereich. Der Wechsel erhält die jeweiligen Tabzustände und beendet dessen laufende Sitzungen. Offene Bearbeitungen zuerst sichern; laufende Dateiaktionen abschließen. Automatische Verbindungen sind pro Profil optional und standardmäßig aus. Ein gespeichertes Profil allein löst keine Verbindung aus. Automatische Verbindungen beginnen erst nach dem Entsperren des gewünschten Arbeitsbereichs. Änderungen an Servern und lokalen Dateien wirken unabhängig vom gerade sichtbaren Arbeitsbereich.
 
-Masterkey, Import und Synchronisierung: [Zugangstresor](Zugangstresor).
+Masterkey, Import und Synchronisierung: [Zugangstresor](Zugangstresor). Für gemeinsam verwendete SMB-/NAS-Ordner: [Workspace auf NAS / Netzlaufwerk](Workspace-auf-NAS-und-Netzlaufwerk).
 
 Weiter: [Editor](Editor) · [Remote Desktop](Remote-Desktop) · [Einstellungen](Einstellungen)
