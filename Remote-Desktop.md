@@ -59,3 +59,9 @@ Fehlt ein zugewiesener Zugang, erscheint die gemeinsame Anmeldung mit Tresorausw
 Ein echter lokaler VNC-Protokollserver prüft Handshake, Bilddaten sowie Maus-/Tastaturnachrichten. Das echte Microsoft-RDP-Steuerelement wurde als eingebettetes Fenster und mit unveränderter Fensteridentität beim Abkoppeln/Andocken geprüft. Auf macOS wurden zusätzlich ein echter lokaler TLS-RDP-Handshake, Zertifikatabdruck, Bildübertragung und Eingaben geprüft. Eine erfolgreiche NLA-Anmeldung an einem externen Unternehmensserver wurde mangels bereitgestelltem Testserver nicht beobachtet.
 
 Weiter: [Tabs](Arbeitsbereiche-und-Tabs) · [Fehlerbehebung](Fehlerbehebung)
+
+## Reaktionsfähige VNC-Steuerung ab Beta 20
+
+Beim Steuern eines Macs oder eines anderen VNC-Servers überträgt ServerDesk bei schnellen Mausbewegungen die jeweils aktuelle Position. Klicks, Loslassen, Ziehen, Scrollen und Tasten behalten ihre Reihenfolge. Veraltete Bewegungen sammeln sich nicht mehr vor Klicks oder Tastatureingaben an. Jede VNC-Sitzung verarbeitet ihre Eingaben unabhängig. Bei Fokusverlust und beim Aktivieren von **Nur ansehen** gibt ServerDesk gehaltene Maustasten frei.
+
+Die Verbesserung wird automatisch aktiv. **Anzeige und Eingabe** enthält weiterhin JPEG-Qualität, Kompression und Bildabfragen pro Sekunde. **An Fenster anpassen** skaliert die Anzeige lokal; die tatsächliche Auflösung eines Retina-Bildschirms bleibt dabei erhalten. Eine Änderung der Serverauflösung erfordert die Unterstützung des jeweiligen VNC-Servers. Netzwerkgeschwindigkeit und Bildübertragung beeinflussen weiterhin die sichtbare Reaktionszeit.
