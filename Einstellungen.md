@@ -1,11 +1,11 @@
 # Einstellungen
 
-Öffne das Zahnrad oben rechts oder **Einstellungen** unten links. Der Einstellungsbereich besitzt eine eigene Sidebar. Die drei oberen Tabs **Explorer**, **Server & Computer** und **Remote Desktop** bleiben erreichbar.
+Öffne das Zahnrad oben rechts oder **Einstellungen** unten links. Der Einstellungsbereich besitzt eine eigene Sidebar. Die Hauptansichten **Explorer** und **Verbindungen** bleiben erreichbar; **Verbindungen** enthält **Server & Computer** und **Remote Desktop** als Untertabs.
 
 | Gruppe | Kategorien |
 | --- | --- |
 | Anwendung | Allgemein, Explorer & Sidebar, Start & Sitzungen, Editor, Terminal, Übertragungen |
-| Verwaltung | Arbeitsbereiche, Zugangstresor, Sicherheit & Auto-Lock, Speicher & Cloud |
+| Verwaltung | Verbindungen, Arbeitsbereiche, Zugangstresor, Sicherheit & Auto-Lock, Speicher & Cloud |
 | Information | Updates & Versionen, Über ServerDesk |
 
 Unter **Allgemein** findest du Sprache, Region und Dark/Light Mode. Einstellungen für automatische Verbindungen und die Wiederherstellung offener Sitzungen stehen unter **Start & Sitzungen**. Schriftarten und Größen haben eigene Seiten für **Editor** und **Terminal**. Abschlusstöne lassen sich unter **Übertragungen** abschalten.
@@ -20,15 +20,17 @@ Um eine Speichergruppe wieder zusammenzufassen, ziehe sie auf die Überschrift e
 
 Dateien und Ordner weiterhin auf **Favoriten** ziehen, um einen Favoriten anzulegen. Ziehe zum Umsortieren die Kategorieüberschrift, nicht eine Datei.
 
+Unter **Explorer & Sidebar** kann eine **mehrzeilige Tableiste** aktiviert werden. Bei einzeiliger Anzeige erlauben zwei Pfeile das Durchblättern übervoller Dateitabs.
+
 ## Arbeitsbereiche und Zugangstresor
 
-Neue Arbeitsbereiche über **Neuen Arbeitsbereich erstellen** am Ende des Dropdowns oben links oder unter **Einstellungen → Arbeitsbereiche** anlegen. Die Arbeitsbereichsseite bietet Öffnen, Umbenennen, Import und Export. Bei Abbruch der Erstellung bleibt der bisherige Arbeitsbereich aktiv.
+Neue Arbeitsbereiche über **Neuen Arbeitsbereich erstellen** am Ende des Dropdowns oben links oder unter **Einstellungen → Arbeitsbereiche** anlegen. Die Arbeitsbereichsseite bietet Öffnen, Umbenennen, Löschen, Import, Export sowie die Einrichtung eines Cloud- oder NAS-Speichers. Bei Abbruch der Erstellung bleibt der bisherige Arbeitsbereich aktiv.
 
 Der Zugangstresor ist unter **Einstellungen → Zugangstresor** erreichbar. Masterpasswort-Schutz und Sicherheitsfreigaben gelten weiterhin. [Arbeitsbereiche](Arbeitsbereiche-und-Tabs) · [Zugangstresor](Zugangstresor).
 
 ## Sicherheit
 
-Unter **Sicherheit & Auto-Lock** eine sechsstellige PIN zweimal eingeben und die Inaktivitätszeit wählen: 1, 5, 10, 15, 20, 30 oder 60 Minuten. Die korrekte PIN entsperrt automatisch und stellt zuvor aktive Sitzungen wieder her. Beim App-Neustart wird das Masterpasswort verlangt. [Auto-Lock](Auto-Lock).
+Unter **Sicherheit & Auto-Lock** eine vier- oder sechsstellige PIN zweimal eingeben oder das Masterpasswort als Sperrmethode wählen. Inaktivitätszeit: 1, 5, 10, 15, 20, 30 oder 60 Minuten. Verbindungen beim Sperren wahlweise behalten oder trennen. PINs entsperren automatisch; das Masterpasswort wird über **Freischalten** bestätigt. QuickLock steht über das Schloss oder Strg+Alt+L (Mac: Cmd+Alt+L) bereit. Bei aktivem Auto-Lock verlangt der App-Neustart das Masterpasswort. [Auto-Lock](Auto-Lock).
 
 ## Updates und Produktinformationen
 

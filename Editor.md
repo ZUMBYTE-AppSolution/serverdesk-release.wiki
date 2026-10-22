@@ -34,7 +34,7 @@ Mehrzeilige Klammerblöcke, HTML-/XML-Elemente sowie Python-/YAML-Einrückungsbl
 
 Das Menü **Kodierung** unterstützt UTF-8, UTF-8 mit BOM, UTF-16 LE/BE, Windows-1252 und ISO-8859-1. **Konvertieren zu** ändert die Kodierung beim nächsten Speichern. Nicht darstellbare Zeichen blockieren eine verlustbehaftete Konvertierung. **Datei neu lesen als** interpretiert vorhandene Bytes neu und erfordert zuvor gesicherte Bearbeitungen. Windows-CRLF und Unix-/macOS-LF lassen sich konvertieren. Die Statusleiste zeigt Kodierung und Zeilenenden.
 
-Textdateien sind intern auf 20 MB begrenzt. Farbdarstellung ist unter anderem für HTML, PHP, MySQL/SQL, XML, CSS, JSON, JavaScript, TypeScript, C#, Python, Java, C/C++, Go, Rust, YAML, PowerShell, Shell und Markdown vorhanden.
+Textdateien sind intern auf 20 MB begrenzt. Farbdarstellung ist unter anderem für HTML, PHP, MySQL/SQL, XML, CSS, JSON, JavaScript, TypeScript, C#, Python, Java, C/C++, Go, Rust, YAML, PowerShell, Batch/CMD, Shell/Bash und Markdown vorhanden.
 
 ## Dateiüberwachung
 
@@ -43,6 +43,8 @@ Unter Ansicht **Geöffnete Dateien überwachen** aktivieren. Saubere lokale Date
 ## Syntaxprüfung
 
 JSON, XML, JavaScript, C#, YAML und MySQL/SQL verwenden Parser. HTML liefert Parserhinweise; CSS und weitere Sprachen erhalten teilweise begrenzte Strukturprüfungen. PHP und Python verwenden vorhandene lokale `php`-/`python`-Parser im PATH. Ein fehlender Parser wird angezeigt und nicht als erfolgreiche Prüfung ausgegeben.
+
+PowerShell-Dateien (.ps1, .psm1, .psd1) werden mit einem vorhandenen lokalen PowerShell-Parser geprüft, ohne das Skript auszuführen. Für Batch/CMD und Shell/Bash sind Dateierkennung und Syntaxfarben enthalten; eine vollständige Parserprüfung wird dafür nicht zugesagt. Auch .bash, .zsh und .ksh sowie bekannte Shell-Konfigurationsdateien werden erkannt.
 
 Automatische Prüfungen sind auf 1 MB begrenzt. Es handelt sich nicht um eine vollständige IDE, Projektkompilierung, Datenbankausführung, Sprachserverintegration oder Sicherheitsanalyse. SQL wird syntaktisch geprüft; es wird keine Abfrage auf einem MySQL-Server ausgeführt. Fehler anklicken, um zur betreffenden Stelle zu springen.
 

@@ -13,6 +13,7 @@ ServerDesk ist ein nativer Dateimanager mit zwei Bereichen, Arbeitsbereichen, Ve
 
 - [Verbindungsprofile und Protokolle](Verbindungen)
 - [RDP/VNC im LAN und WLAN finden](Netzwerksuche)
+- [SMB/NFS und gemeinsame Arbeitsbereiche auf NAS](Workspace-auf-NAS-und-Netzlaufwerk)
 - [Terminal, Transfers und Aktivität](Terminal-und-Transfers)
 - [Eingebettetes RDP und VNC](Remote-Desktop)
 - [Zugangstresor und Synchronisierung](Zugangstresor)

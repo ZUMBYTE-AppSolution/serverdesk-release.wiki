@@ -1,6 +1,6 @@
 # Eingebettetes RDP und VNC
 
-Unter **Remote Desktop** sind gespeicherte RDP- und VNC-Profile sichtbar. SSH-Terminals findest du unter **Server & Computer** und in der Seitenleiste. Ein Profil auswählen und **Verbinden** wählen. Die Sitzung öffnet einen eigenen Tab im Explorer-Arbeitsbereich. Eine bereits geöffnete Sitzung lässt sich auch in der Übersicht anzeigen; ein abgekoppeltes Fenster kann von dort wieder in den Vordergrund gebracht werden.
+Unter **Verbindungen → Remote Desktop** sind gespeicherte RDP- und VNC-Profile sichtbar. Dieselbe Verwaltung steht in den Einstellungen unter **Verbindungen** bereit. SSH-Terminals findest du unter **Server & Computer** und in der Seitenleiste. Ein Profil auswählen und **Verbinden** wählen. Die Sitzung öffnet einen eigenen Tab im Explorer-Arbeitsbereich. Eine bereits geöffnete Sitzung lässt sich auch in der Übersicht anzeigen; ein abgekoppeltes Fenster kann von dort wieder in den Vordergrund gebracht werden.
 
 Beim Anlegen eines Profils hilft die [LAN-/WLAN-Netzwerksuche](Netzwerksuche), erreichbare RDP-/VNC-Dienste zu finden und ihre Adresse samt Port zu übernehmen.
 
@@ -37,10 +37,11 @@ Im zweiten Dropdown eine Remote-Auflösung wählen: automatisch anhand der Fenst
 | Bildglättung | Interpolation für das skalierte VNC-/Mac-RDP-Bild |
 | Nur ansehen | Unterdrückt Maus- und Tastatureingaben |
 | Zwischenablage | Freigabe für die Remotesitzung, nach erneutem Verbinden ausgehandelt |
-| Vollbild | Öffnet denselben Tab in einem abgekoppelten Vollbildfenster; über das Vollbildsymbol wieder zurück |
+| Vollbild | Echter Vollbildmodus mit derselben Sitzung; zurück über das Symbol, die schwebende Leiste oder Strg+Alt+Eingabe |
 | RDP-Qualität und Farbtiefe | Langsame Verbindung, ausgewogen oder hohe Qualität; 16, 24 oder 32 Bit beim nächsten Verbinden |
 | Remote-DPI | Größe von Text und Apps auf dem RDP-Rechner; 100–300 %, soweit vom Server unterstützt |
-| VNC-Bildübertragung | JPEG-Qualität, Kompressionsstufe, maximale Bildabfragen pro Sekunde und Shared Session beim nächsten Verbinden |
+| VNC-Bildübertragung | Automatisch, ZRLE, Hextile oder Raw; Codierung und maximale Bildabfragen wirken sofort. Kompression und JPEG-Wunsch werden sofort übermittelt; Unterstützung ist serverabhängig. Farbtiefe und Shared Session gelten beim nächsten Verbinden |
+| VNC-Cursor | Lokaler Standardzeiger oder die Originalform des Servers, ohne zusätzlichen Netzwerk-Nachlauf lokal dargestellt |
 
 Die Server bestimmen die tatsächlich ausgehandelte Farbtiefe, Bildrate und Auflösung. Bildabfragen pro Sekunde sind keine Zusage der erreichbaren Bildrate. Über das Tastatursymbol lassen sich beispielsweise Strg+Alt+Entf oder Alt+Tab an die Remotesitzung senden. Im Nur-Ansehen-Modus ist das gesperrt.
 
@@ -60,8 +61,22 @@ Ein echter lokaler VNC-Protokollserver prüft Handshake, Bilddaten sowie Maus-/T
 
 Weiter: [Tabs](Arbeitsbereiche-und-Tabs) · [Fehlerbehebung](Fehlerbehebung)
 
-## Reaktionsfähige VNC-Steuerung ab Beta 20
+## VNC flüssig einstellen
 
-Beim Steuern eines Macs oder eines anderen VNC-Servers überträgt ServerDesk bei schnellen Mausbewegungen die jeweils aktuelle Position. Klicks, Loslassen, Ziehen, Scrollen und Tasten behalten ihre Reihenfolge. Veraltete Bewegungen sammeln sich nicht mehr vor Klicks oder Tastatureingaben an. Jede VNC-Sitzung verarbeitet ihre Eingaben unabhängig. Bei Fokusverlust und beim Aktivieren von **Nur ansehen** gibt ServerDesk gehaltene Maustasten frei.
+Der Automatikmodus bevorzugt die komprimierte ZRLE-Übertragung. ServerDesk decodiert Raw- und ZRLE-Bilder blockweise und fordert die nächste Aktualisierung bereits während des laufenden Empfangs an. Pro Aktualisierung wird höchstens eine reguläre Vorab-Anforderung erzeugt; mehrere Rechtecke führen nicht zu einer unbeschränkten Bildwarteschlange. Die Anzeige übernimmt fertig verarbeitete Bilder.
 
-Die Verbesserung wird automatisch aktiv. **Anzeige und Eingabe** enthält weiterhin JPEG-Qualität, Kompression und Bildabfragen pro Sekunde. **An Fenster anpassen** skaliert die Anzeige lokal; die tatsächliche Auflösung eines Retina-Bildschirms bleibt dabei erhalten. Eine Änderung der Serverauflösung erfordert die Unterstützung des jeweiligen VNC-Servers. Netzwerkgeschwindigkeit und Bildübertragung beeinflussen weiterhin die sichtbare Reaktionszeit.
+Unter **Anzeige und Eingabe** sind **Bildübertragung**, **Farbtiefe beim nächsten Verbinden**, **Kompression (0–9)** und **Maximale Bildabfragen pro Sekunde** erreichbar. Für die konkret erprobte MacBook-Verbindung von Windows aus funktionierten **ZRLE, 16 Bit, 60 Bildabfragen/s und Kompression 1** angenehm flüssig. Das ist ein Ausgangspunkt für ein schnelles LAN; andere Server und Netze können andere Einstellungen benötigen. 60 Abfragen sind keine garantierten 60 Bilder pro Sekunde.
+
+Die Statuszeile nennt die tatsächlich gelieferte Codierung. Ein Server darf trotz Hextile-/ZRLE-Wunsch Raw liefern; dies wird als **Server-Fallback** angezeigt. 16 Bit reduziert die Datenmenge bei geringerer Farbgenauigkeit. Für volle Farbtiefe die entsprechende Auswahl anwenden und neu verbinden. JPEG-Qualität wirkt nur bei einer vom Server verwendeten JPEG-fähigen Codierung.
+
+Schnelle Mausbewegungen senden die aktuelle Position; Klicks, Loslassen, Ziehen, Scrollen und Tasten behalten ihre Reihenfolge. Parallele VNC-Sitzungen teilen keine blockierende Eingabewarteschlange. **Client-Cursor** verwendet den lokalen Standardzeiger. **Host-Cursor** verwendet die vom Server gelieferte Form und bis dahin einen sichtbaren Standardzeiger.
+
+## VNC-Monitore und Fenster
+
+Meldet der Server mehrere Monitore, lassen sie sich auswählen und in eigenen Fenstern anzeigen. Die Ansichten teilen sich dieselbe Verbindung und erhalten die serverweiten Eingabekoordinaten. Fenstergröße und Position bleiben gespeichert. Die Monitoraufteilung hängt von den Layoutinformationen des VNC-Servers ab. Dies ist keine Zusage einer RDP-Mehrmonitorfunktion.
+
+## SecureVNC-DSM
+
+Unter Windows x64 im Profil oder unter **Anzeige und Eingabe** ausdrücklich aktivieren. Das geprüfte **SecureVNCPlugin64.dsm** lokal auswählen oder über **SecureVNC herunterladen** direkt vom Hersteller beziehen. Archiv und Modul werden vor Verwendung gegen feste Prüfsummen geprüft. Erst der nächste Verbindungsaufbau verwendet das ausgewählte Modul. Bei aktiviertem DSM erfolgt kein stiller Rückfall auf eine unverschlüsselte Verbindung.
+
+Das externe Hersteller-Modul wird nicht mitgeliefert und ist unter macOS nicht ladbar. Unterstützt wird die hier geprüfte Passwort-/Passphrase-Anmeldung; zusätzliche Client-Schlüsseldateien sind nicht Bestandteil dieses Builds. Hersteller und Lizenz sind im Dialog verlinkt.

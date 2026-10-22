@@ -1,6 +1,6 @@
 # Netzlaufwerke und Cloudspeicher
 
-Ab Beta 21: [SMB-/NFS-Suche und Workspace auf NAS / Netzlaufwerk einrichten](Workspace-auf-NAS-und-Netzlaufwerk).
+[SMB-/NFS-Suche und Workspace auf NAS / Netzlaufwerk einrichten](Workspace-auf-NAS-und-Netzlaufwerk).
 
 Unter **Speicher → Netzwerk & Cloud** direkte Konten verbinden oder lokale Sync-Ordner öffnen. Alle Cloudprofile bleiben ausschließlich unter **Speicher**. WebDAV und SMB werden automatisch zugeordnet; bei SFTP/FTP/FTPS im Profil **Speicher · Cloud / Netzlaufwerk** wählen.
 
@@ -10,7 +10,7 @@ Beim Anbieter **Konto verbinden** wählen, einen Namen vergeben und **Im Browser
 
 Diese Beta verwendet einen mitgelieferten, verkleinerten rclone-Kern. Da für Zumbyte noch keine eigenen OAuth-App-Registrierungen vorhanden sind, nennt die Zustimmungsseite **rclone**. Die Freigabe lässt sich später beim Anbieter widerrufen. Konto- oder Organisationsrichtlinien können die Zustimmung verhindern.
 
-Tokens und weitere Sitzungsdaten liegen verschlüsselt im Arbeitsbereichstresor. Der Cloud-Helfer verwendet eine nur lokal erreichbare, zufällig authentifizierte Schnittstelle und keine dauerhafte Klartext-Konfiguration. Trennen, Sperren oder Beenden beendet den Helfer. Automatisches Verbinden kann pro Profil aktiviert werden; das entsperrt keinen gesperrten Tresor.
+Tokens und weitere Sitzungsdaten liegen verschlüsselt im Arbeitsbereichstresor. Der Cloud-Helfer verwendet eine nur lokal erreichbare, zufällig authentifizierte Schnittstelle und keine dauerhafte Klartext-Konfiguration. Trennen oder Beenden beendet den Helfer. Beim Sperren hängt das Trennen von der gewählten Auto-Lock-Option ab. Automatisches Verbinden kann pro Profil aktiviert werden; das entsperrt keinen gesperrten Tresor.
 
 ## iCloud Drive direkt
 
@@ -22,7 +22,7 @@ Bei erweitertem Datenschutz kann Apple die Freigabe des Webzugriffs auf einem ve
 
 Ein gefundener lokaler iCloud-Drive-Ordner wird **nicht automatisch** eingebunden. Beim normalen App-Start fragt ServerDesk nach: **Einbinden** oder **Nicht einbinden**. Die Entscheidung bleibt auf diesem Gerät gespeichert; Schließen der Rückfrage verschiebt die Entscheidung. Bereits früher selbst ausgewählte Ordner bleiben erhalten. Entfernen über den Sidebar-Rechtsklick; später wieder über **Ordner auswählen** einbinden. Die lokale iCloud-Karte bleibt als Alternative verfügbar. **Ordner auswählen** beziehungsweise das Einstellungsicon wählt den vorhandenen Ordner; **Durchsuchen** öffnet ihn als Dateitab. Anmeldung, Platzhalter, Hintergrundsync und Nachladen übernimmt hier iCloud für Windows beziehungsweise das Betriebssystem. Auch vorhandene OneDrive-, Dropbox- oder Google-Drive-Ordner lassen sich lokal öffnen.
 
-Ein Arbeitsbereichs-Masterkey-/Speicherpaar kann in einem synchronisierten lokalen Ordner liegen und auf weiteren Systemen importiert werden. Direkte Cloudprofile sind Dateizugänge, kein Hintergrund-Sync-Client für diesen Tresor. Siehe [Zugangstresor](Zugangstresor).
+Ein Arbeitsbereichs-Masterkey-/Speicherpaar kann in einem synchronisierten lokalen Ordner liegen und auf weiteren Systemen importiert werden. Der Arbeitsbereichsassistent bietet außerdem direkte Anbieterauswahl und Speicherung unter `\Zumbyte\Serverdesk\` an. Die Dateiverwaltung eines Cloudkontos ist weiterhin vom gezielten Speichern eines Arbeitsbereichs zu unterscheiden. Verschlüsselte lokale Sicherungen unterstützen die Wiederherstellung. Siehe [Zugangstresor](Zugangstresor).
 
 ## Nextcloud und WebDAV
 
@@ -32,7 +32,15 @@ Alternativ ein WebDAV-Profil mit HTTPS-DAV-Endpunkt, Benutzer und einem vom Anbi
 
 ## SMB / NAS
 
-Eine Windows-Freigabe per UNC-Pfad wie `\\nas\daten` oder als verbundenes Laufwerk öffnen. Die Anmeldung übernimmt das Betriebssystem. Der Tresor richtet derzeit keine separate SMB-Anmeldung ein. Der neue Cloud-Kern enthält kein SMB-Backend.
+Eine Freigabe per UNC-Pfad wie `\\nas\daten`, als `smb://nas/daten` oder als verbundenes Laufwerk öffnen. Unter Windows einen Tresorzugang mit Benutzer, optionaler Domäne und Passwort wählen oder **Vorhandene Windows-Anmeldung verwenden** aktivieren. Auf macOS verwendet die App NetFS. Vorhandene Systemmounts bleiben erhalten. Der Cloud-Kern stellt kein eigenes SMB-Backend bereit.
+
+Die [Netzwerksuche und NAS-Anleitung](Workspace-auf-NAS-und-Netzlaufwerk) beschreibt SMB/NFS, die Einrichtung eines gemeinsamen geschützten Arbeitsbereichs und Windows-Anmeldekonflikte. NFS wird über einen im Betriebssystem eingebundenen Export verwendet.
+
+## Keep-alives und Anmeldehinweise
+
+Bei Cloudkonten Keep-alives und das gewünschte Intervall einstellen. Leichte Metadatenanfragen können eine ruhende Verbindung aktiv halten; bei Fehlern verlängert die App die Wiederholungsabstände. Eine vom Anbieter verlangte neue Anmeldung wird dadurch nicht umgangen.
+
+Fehler- und Anmeldehinweise erscheinen als Benachrichtigung und führen direkt zum betroffenen Konto. Wiederholte gleichartige Fehler erzeugen keine Meldungsflut. Keine app-spezifischen Apple-Passwörter für den direkten iCloud-Drive-Zugang verwenden.
 
 ## Dateien und Profile
 
@@ -40,6 +48,6 @@ Profile bieten **Öffnen**, **Bearbeiten** und **Entfernen**, ebenso das Sidebar
 
 Ab Beta 9 korrigiert der mitgelieferte iCloud-Kern einen stillen Lösch-Erfolg bei fehlender optionaler Dateikennung. Löschungen zeigen **Lösche …** und werden anschließend auf tatsächliches Verschwinden geprüft. Bei verzögerter Bestätigung bleibt eine klare Meldung; ein bestehender Eintrag wird nicht vorschnell ausgeblendet. Ein langsamer Anbieter kann weiterhin Wartezeit oder erneute Anmeldung erfordern.
 
-Echte externe Cloudkonten wurden in der automatischen Prüfung noch nicht angemeldet. Geprüft sind lokale Roundtrips über den tatsächlichen Cloud-Kern sowie Nextcloud-Protokollantworten in einer isolierten Testumgebung. Ein Mac-Paket und S3 stehen noch aus.
+Echte externe Cloudkonten wurden in der automatischen Prüfung noch nicht angemeldet. Geprüft sind lokale Roundtrips über den tatsächlichen Cloud-Kern sowie Nextcloud-Protokollantworten in einer isolierten Testumgebung. Mac-Pakete für Apple Silicon und Intel sind verfügbar; S3 wird nicht angeboten.
 
 Weiter: [Verbindungen](Verbindungen) · [Lizenzen](Lizenzen) · [Fehlerbehebung](Fehlerbehebung)

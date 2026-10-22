@@ -26,3 +26,7 @@ Firewalls, WLAN-Clientisolierung, ausgeschaltete Geräte und langsame Antworten 
 Die Protokollerkennung folgt dem Bannerformat aus [RFC 6143](https://www.rfc-editor.org/info/rfc6143/) und Microsofts [RDP-X.224-Verbindungsanfrage](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-rdpbcgr/18a27ef9-6f9a-4501-b000-94b1fe3c2c10).
 
 Weiter: [Verbindungen](Verbindungen) · [Remote Desktop](Remote-Desktop) · [Fehlerbehebung](Fehlerbehebung)
+
+## SMB- und NFS-Speicher finden
+
+Die separate Speichersuche prüft SMB auf TCP 445 durch SMB2/3-Aushandlung und NFS auf TCP 2049 durch eine RPC-Protokollanfrage. Sie meldet sich nicht an und liest keine Freigabedateien. Gefundene SMB-Dienste gezielt als Freigabe einrichten; für NFS einen Betriebssystemmount verwenden. [Einrichtung und gemeinsame Arbeitsbereiche auf NAS](Workspace-auf-NAS-und-Netzlaufwerk).

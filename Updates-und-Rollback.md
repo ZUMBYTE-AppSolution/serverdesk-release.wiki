@@ -17,7 +17,7 @@ Eine Beta verwendet standardmäßig Beta. Unter **Einstellungen → Updates & Ve
 
 ## Prüfen und installieren
 
-Beim Start prüfen und benachrichtigen oder nur manuell prüfen. Bei einer neuen Version zeigt die App deren Changelog. **Diese Version installieren** lädt erst nach einer eigenen Bestätigung. Die aktuelle Ausgabe muss über den Installer installiert sein; portable Pakete verwenden einen manuellen Austausch.
+Beim Start prüfen und benachrichtigen oder nur manuell prüfen. Bei einer neuen Version zeigt die App deren Changelog. **Diese Version installieren** lädt erst nach einer eigenen Bestätigung. Unter Windows muss die Ausgabe über den Installer installiert sein; portable Windows-Pakete verwenden einen manuellen Austausch. Auf macOS unterstützt ein erkanntes, beschreibbares App-Bundle den integrierten Updateweg, auch wenn die Updatebibliothek es intern als portabel kennzeichnet.
 
 Der Feed wird aus genau dem ausgewählten Release-Tag gelesen. App-ID, Version, Kanal, Paketname, Dateigröße und SHA256 müssen passen. Soweit GitHub einen eigenen SHA256-Digest liefert, wird er ebenfalls verglichen. Das Paket stammt aus dem offiziellen Repository. Mac-Pakete ab Beta 12 sind zusätzlich mit Developer ID signiert und von Apple notarisiert. Windows-Pakete sind derzeit unsigniert; Prüfsummen ersetzen keine unabhängige Herausgebersignatur. Ein Mac-Rollback auf Beta 11 führt wieder zur damaligen Ausgabe ohne Apple-Notarisierung.
 
@@ -30,6 +30,8 @@ Im Versionsverlauf eine veröffentlichte Version des ausgewählten Kanals wähle
 Ein Rollback setzt Programmdateien zurück. Es stellt weder persönliche Dateien noch Serverzustände, Arbeitsbereiche oder Tresorinhalte aus einem historischen Stand wieder her. Für alte Versionen ist die Kompatibilität mit späteren Datenformaten gesondert zu prüfen. Beta 6 führt das neue Masterkey-/Speicherformat pro Arbeitsbereich ein. Beta 7 ergänzt die verschlüsselte Sicherheitsrichtlinie und App-PIN. Nach der Speicherung im neuen Format verhindert der integrierte Updater einen Rückwechsel auf Versionen vor Beta 7. Alte Programmversionen dürfen diesen Datenordner nicht bearbeiten.
 
 Nach einem Rollback unterdrückt die App den Hinweis auf die gerade übersprungene neuere Version. **Updatehinweise wieder aktivieren** hebt dies auf. Eine noch spätere Version kann wieder angeboten werden.
+
+Die erweiterten Sperroptionen ab Beta 21 verwenden ein authentifiziertes Speicherformat, das ältere Ausgaben nicht öffnen können. Für Arbeitsbereiche mit vierstelliger PIN, Masterpasswort-Sperre oder erweiterten Sperrmerkmalen **Beta 21 oder neuer beibehalten**. Ein Rückwechsel auf Beta 20 macht diese Arbeitsbereiche nicht wieder mit dem alten Format kompatibel. Vorherige Sicherungen nur bewusst als eigenen Datenstand wiederherstellen.
 
 ## Fehler und Wiederherstellung
 
