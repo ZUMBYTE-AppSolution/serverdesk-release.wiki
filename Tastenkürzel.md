@@ -26,5 +26,6 @@ Die Dateikürzel wirken in der aktiven Dateiliste. In Such- und Adressfeldern be
 | Strg+Umschalt+C / V im Terminal | Auswahl kopieren / Text einfügen |
 | Strg+K | Neues Verbindungsprofil |
 | Strg+N | Neuer Arbeitsbereich |
+| Strg+Alt+L / ⌘+Alt+L | Alle App-Fenster sofort sperren (QuickLock) |
 
 Tab-Kontextmenüs bieten Abkoppeln, Wechsel in den anderen Bereich und Schließen. Spalten-Kontextmenüs steuern Sichtbarkeit. Favoriten-Kontextmenüs ändern Name und Farbe. Unter macOS ersetzt **⌘** die **Strg**-Taste für Datei- und Editoraktionen. **⌘⌫** löscht lokale Dateien nach Rückfrage über den Papierkorb. Im Terminal kopiert ⌘C die Auswahl, während Ctrl+C den laufenden Befehl unterbricht.
