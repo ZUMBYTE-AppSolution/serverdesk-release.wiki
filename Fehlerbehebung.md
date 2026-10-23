@@ -48,6 +48,12 @@ Nicht nur auf „lokal gespeichert“ achten. Ein anderer Prozess kann die Serve
 
 Den Kanal prüfen. Release kann zunächst leer sein, während Beta bereits veröffentlicht ist. Ein Git-Commit ist kein Updatepaket. Bei GitHub-Anfragelimit bis zum angezeigten Zeitpunkt warten. Integrierte Installation benötigt die installierte Ausgabe.
 
+## Mac startet nach dem Update wieder mit der alten Version
+
+Ein vollständiger Download genügt nicht: Zum Entpacken und Austauschen der App wird zusätzlicher freier Speicher benötigt. Unter **Systemeinstellungen → Allgemein → Speicher** den verfügbaren Platz prüfen. Bei `No space left on device (os error 28)` Platz freigeben und das Update erneut starten. Der bereits heruntergeladene, gültige Download kann wiederverwendet werden.
+
+Das Mac-Updateprotokoll liegt unter `~/Library/Logs/velopack_Zumbyte.ServerDesk.log`. `Package version … applied successfully` bestätigt den erfolgreichen Austausch. Bei einer in **Programme** installierten App kann macOS zusätzlich eine Administratorbestätigung verlangen; diese am Mac bestätigen. Vor dem Teilen eines Protokolls vertrauliche Pfade und Kontoinformationen entfernen.
+
 ## Fehler melden
 
 Unter [GitHub Issues](https://github.com/ZUMBYTE-AppSolution/serverdesk-release/issues) Version, Windows-Version, betroffene Funktion, Schritte und bereinigte Fehlermeldung nennen. Passwörter, Masterpasswörter, private Schlüssel, interne Hosts und vertrauliche Dateiinhalte aus Screenshots und Protokollen entfernen.
