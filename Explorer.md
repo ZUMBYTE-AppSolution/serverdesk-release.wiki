@@ -43,3 +43,5 @@ Im kompakten Dateikontextmenü sind **Öffnen**, **Neu**, **Übertragen** und **
 ## Navigation und Sidebar
 
 Die Hauptansichten liegen ausschließlich in den oberen Tabs **Explorer**, **Server & Computer** und **Remote Desktop**. Kategorien der Sidebar lassen sich am Punktgriff frei anordnen. Datenträger, Netzlaufwerke und Cloudspeicher können auch als eigene Kategorien über Favoriten stehen. Die Reihenfolge wird gespeichert. Details: [Einstellungen](Einstellungen).
+
+Ab Beta 23 werden SMB-/NFS-Netzlaufwerke ausschließlich unter **Speicher → Netzlaufwerke** und unter **Einstellungen → Speicher & Cloud → Netzlaufwerke** angezeigt. Zugehörige Betriebssystem-Laufwerke werden mit dem gespeicherten Profil zusammengeführt. Rechtsklick bietet Öffnen, Zugriff trennen, Bearbeiten, automatisches Verbinden, Adresse kopieren und Entfernen. Eine reine Systemeinbindung lässt sich dort als verwaltetes Netzlaufwerk einrichten.

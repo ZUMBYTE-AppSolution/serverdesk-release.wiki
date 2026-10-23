@@ -57,3 +57,5 @@ Echte externe Cloudkonten wurden in der automatischen Prüfung noch nicht angeme
 Weiter: [Verbindungen](Verbindungen) · [Lizenzen](Lizenzen) · [Fehlerbehebung](Fehlerbehebung)
 
 Ab Beta 23 lassen sich NFS-Profile aus der Speichersuche anlegen. Gemeinsame Server-/Exportadressen werden auf den tatsächlich vorhandenen Betriebssystem-Mount des jeweiligen Geräts abgebildet. Für Workspace-Dateien verbindet macOS eine bekannte SMB-Quelle vor dem Einlesen; Details unter [Arbeitsbereich auf NAS](Workspace-auf-NAS-und-Netzlaufwerk).
+
+Ab Beta 23 werden SMB-/NFS-Netzlaufwerke ausschließlich unter **Speicher → Netzlaufwerke** und unter **Einstellungen → Speicher & Cloud → Netzlaufwerke** angezeigt. Zugehörige Betriebssystem-Laufwerke werden mit dem gespeicherten Profil zusammengeführt. Rechtsklick bietet Öffnen, Zugriff trennen, Bearbeiten, automatisches Verbinden, Adresse kopieren und Entfernen. Eine reine Systemeinbindung lässt sich dort als verwaltetes Netzlaufwerk einrichten.
