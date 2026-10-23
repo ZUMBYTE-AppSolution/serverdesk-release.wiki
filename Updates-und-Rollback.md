@@ -15,7 +15,7 @@ Mac-Pakete verwenden eigene Feeds: `releases.osx-arm64-beta.json` / `releases.os
 
 Eine Beta verwendet standardmäßig Beta. Unter **Einstellungen → Updates & Versionen** lässt sich die Auswahl ändern. Enthält ein Kanal keine Veröffentlichung, zeigt die App dies an; sie installiert nicht automatisch etwas aus dem anderen Kanal. Versionen werden semantisch geordnet: `beta.10` folgt auf `beta.2`.
 
-**Aktuelle Beta: 0.2.0-beta.22.** Sie enthält den geschützten Erststart und Sync-Import, die Wiederherstellung bei nicht erreichbaren Netzlaufwerken sowie die erweiterten Remote-Tastatur- und Zwischenablagefunktionen. Für Windows x64, macOS Apple Silicon und macOS Intel stehen eigene Installer und Updatepakete bereit. Der Versionsverlauf behält frühere Veröffentlichungen für einen passenden Rollback.
+**Aktuelle Beta: 0.2.0-beta.23.** Sie verbindet bekannte Mac-Workspace-Freigaben vor dem Lesen, übernimmt ältere Zuordnungen und verbessert die geräteabhängigen SMB-/NFS-Pfade. Updates prüfen den freien Speicher vor Download und Neustart. Installer und Updatepakete stehen für Windows x64, macOS Apple Silicon und macOS Intel bereit; frühere Veröffentlichungen bleiben für Rollback verfügbar.
 
 ## Prüfen und installieren
 

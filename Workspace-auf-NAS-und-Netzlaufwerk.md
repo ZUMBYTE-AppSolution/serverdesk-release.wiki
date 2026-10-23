@@ -14,6 +14,16 @@ Ab Beta 22 fragt der Erststart vor dem Anlegen eines Arbeitsbereichs nach dem ge
 
 Das Verschieben des Workspace-Speichers verändert keine lokalen Dateien oder Serverdateien. Tabs und Fensteranordnung bleiben gerätespezifisch; Verbindungen, Zugänge, Gruppen und deren Reihenfolge stammen aus dem gemeinsamen geschützten Speicher.
 
+## Automatisch verbinden auf macOS
+
+Ab **Beta 23** verbindet ServerDesk ein bekanntes SMB-Netzlaufwerk **vor dem Entsperren des Arbeitsbereichs und vor dem Lesen seiner synchronisierten Dateien**. Hintergrundprüfungen stellen eine verlorene Einbindung ebenfalls zuerst wieder her. Die Anmeldung erfolgt über macOS und dessen gespeicherte Anmeldung; beim Öffnen kann macOS nötigenfalls nach dem Freigabezugang fragen. Der gesperrte Workspace kann seine eigenen Tresorzugänge zu diesem Zeitpunkt noch nicht bereitstellen.
+
+Beim ersten Start nach dem Update wird eine ältere Zuordnung ohne Serveradresse aus der vorhandenen Einbindung übernommen und auf diesem Gerät gespeichert. Ist die Freigabe dabei nicht verbunden und ihre Adresse unbekannt, **Netzlaufwerk verbinden / prüfen** verwenden und anschließend erneut prüfen. ServerDesk errät den Server nicht aus dem Namen des `/Volumes`-Ordners.
+
+Der tatsächliche Einhängepfad darf sich ändern, zum Beispiel von `/Volumes/Daten` zu `/Volumes/Daten-1`. Masterkey- und Speicherpfad werden gemeinsam auf die geprüfte Einbindung umgestellt. Liegen die beiden Dateien auf unterschiedlichen Freigaben, werden deren Zuordnungen getrennt gespeichert. Bis alle benötigten Quellen verbunden und erfolgreich gelesen sind, bleibt der Start gegen Schreibzugriffe geschützt.
+
+NFS bleibt an den Betriebssystem-Client gebunden: Den Export auf jedem Gerät einbinden, bevor ServerDesk ihn prüft. Die App führt keine privilegierten NFS-Mounts aus. Bei nicht erreichbarem Speicher bleibt die App mit Wiederholungs-, Verbindungs- und Zuordnungsaktionen geöffnet.
+
 ## Weitere Geräte hinzufügen
 
 Auf jedem weiteren Computer dieselbe Freigabe zuerst verbinden und anschließend **Arbeitsbereich importieren** wählen. Das **vorhandene Dateipaar** aus demselben Unterordner auswählen und mit demselben Masterpasswort entsperren. Keinen neuen Workspace im bestehenden Speicherordner erzeugen.
@@ -25,6 +35,21 @@ Die SMB-Anmeldung erfolgt vor dem Entsperren des Workspace. Dessen Zugangstresor
 Unter **Einstellungen → Arbeitsbereiche → NAS & Netzlaufwerk** zeigt ServerDesk ab Beta 22 die tatsächliche Zuordnung: SMB/NFS, Server/Freigabe, zugehörige Verbindung soweit vorhanden, beide auswähl- und kopierbaren Dateipfade, Überwachungsstatus sowie letzte erfolgreiche Prüfung und Übernahme. Eine als Verbindung gespeicherte Freigabe allein bedeutet noch nicht, dass der Arbeitsbereich dort gespeichert wird. Insbesondere sind eine lokale Nextcloud-Kopie und ein Dateipaar direkt auf dem NAS zwei unterschiedliche Quellen.
 
 SMB-Verbindungsprofile bleiben auch ohne eingebundene Freigabe unter **Verbindungen** und in deren Einstellungsverwaltung sichtbar. Geteilte SMB-Adressen verwenden `smb://Server/Freigabe`; Laufwerksbuchstaben und macOS-Mountpfade bleiben gerätespezifisch. Unter macOS verwendet eine neu aufzubauende Dateiverbindung den ausgewählten Tresorzugang oder die Sitzungsanmeldung. **Vorhandene Windows-Anmeldung verwenden** bezieht sich ausschließlich auf Windows. Bereits vom Betriebssystem eingebundene Freigaben werden wiederverwendet.
+
+### Geräteübergreifende Freigaben ab Beta 23
+
+Das gemeinsame Verbindungsprofil enthält den Server, die Freigabe beziehungsweise den NFS-Export und den gewünschten Unterordner. Der lokale Zugriffspfad wird auf jedem Gerät separat ermittelt und gespeichert:
+
+| Gemeinsames Profil | Windows | macOS |
+| --- | --- | --- |
+| `smb://NAS/Daten/Projekte` | `\\NAS\Daten\Projekte` oder eine vorhandene Laufwerkszuordnung | tatsächlicher Einhängepunkt, etwa `/Volumes/Daten/Projekte` oder `/Volumes/Daten-1/Projekte` |
+| `nfs://NAS/exports/team/Projekte` | vom Windows-NFS-Client zugeordnetes Laufwerk | tatsächlich eingebundener Export, auch außerhalb von `/Volumes` |
+
+Ein bereits verbundenes Windows-Laufwerk kann beim Speichern beziehungsweise Öffnen des Profils in seine gemeinsame Serveradresse übernommen werden. Das muss auf dem Gerät geschehen, auf dem die Zuordnung bekannt ist. Ein nackter Laufwerksbuchstabe von einem anderen Computer enthält keine Information über dessen Server oder Freigabe. Auf beiden Geräten erreichbare DNS-Namen oder die Server-IP verwenden.
+
+Eine macOS-SMB-Einbindung unter einem abweichenden Bonjour-Namen wird über die Server-IP der vorhandenen SMB-Sitzung zugeordnet. Ein gleicher Freigabename allein genügt nicht. Fehler **17** bedeutet, dass die Freigabe oder ihr Einhängepunkt bereits vorhanden ist. ServerDesk prüft die aktiven Einbindungen erneut und verwendet nur die passende Freigabe desselben Servers. Ein belegter Ordner wird nicht gelöscht; eine vom Betriebssystem eingerichtete Einbindung wird beim Trennen des ServerDesk-Profils nicht ausgeworfen.
+
+Für NFS auf jedem Gerät zuerst den Export mit dem Betriebssystem-Client verbinden. Danach ein **NFS-Profil** mit derselben `nfs://`-Adresse anlegen beziehungsweise aus dem gemeinsamen Arbeitsbereich übernehmen. ServerDesk verwendet den lokalen Einhängepfad und die Anmeldung des Betriebssystem-Clients; NFS-Exportpfade unterscheiden Groß- und Kleinschreibung. Die App installiert keinen NFS-Client und führt keine privilegierte NFS-Einbindung aus. Ist der Export nicht eingebunden, erscheint ein entsprechender Hinweis statt eines Zugriffs auf einen alten lokalen Ordner.
 
 ## Automatische Änderungen
 

@@ -79,3 +79,9 @@ Der Schlüssel im Tresor und die Freigabe des Schlüssels auf dem Zielsystem sin
 Zum Vergleichen auf dem Client `ssh-keygen -lf /Pfad/zum/Schlüssel.pub` und auf dem Zielsystem `ssh-keygen -lf ~/.ssh/authorized_keys` verwenden. Der SHA256-Fingerabdruck des Anmeldeschlüssels muss übereinstimmen. Er ist unabhängig vom Hostschlüssel-Fingerabdruck, mit dem ServerDesk die Identität des SSH-Servers prüft. Den privaten Schlüssel vertraulich behandeln; für die serverseitige Freigabe wird dessen öffentlicher Teil benötigt.
 
 Nach einer neuen Freigabe erneut verbinden und ausdrücklich den gewünschten Tresoreintrag wählen. Wurde eine Schlüsseldatei zwischenzeitlich neu erzeugt, den privaten Schlüssel im Tresor über **Bearbeiten → Durchsuchen** erneut auswählen. ServerDesk verwendet den verschlüsselten, gespeicherten Schlüsselinhalt auch auf anderen Geräten; eine nachträglich veränderte Quelldatei ersetzt diesen Inhalt nicht automatisch.
+
+## Mac: Workspace-Netzlaufwerk fehlt beim Start
+
+Ab Beta 23 versucht ServerDesk die bekannte SMB-Quelle zuerst über macOS zu verbinden. Ist keine Systemanmeldung gespeichert, beim Öffnen die macOS-Anmeldung abschließen. Hintergrundprüfungen zeigen keine unangekündigten Anmeldedialoge. Bei einer alten Zuordnung ohne Serveradresse die Freigabe einmal über **Netzlaufwerk verbinden / prüfen** öffnen und anschließend **Erneut prüfen** wählen. Die bestehende Serveradresse wird dann auf diesem Gerät gespeichert. Ein fehlender Speicher wird nicht durch einen leeren Workspace ersetzt.
+
+SMB-Fehler **17** bedeutet eine bereits vorhandene Freigabe beziehungsweise einen belegten Einhängepunkt. ServerDesk verwendet eine vorhandene Einbindung nur, wenn Server und Freigabe passen; ein gleicher Ordnername genügt nicht. Belegte Verzeichnisse werden nicht gelöscht. Für NFS den Export im Betriebssystem einbinden.

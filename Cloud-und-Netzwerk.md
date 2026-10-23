@@ -55,3 +55,5 @@ Ab Beta 9 korrigiert der mitgelieferte iCloud-Kern einen stillen Lösch-Erfolg b
 Echte externe Cloudkonten wurden in der automatischen Prüfung noch nicht angemeldet. Geprüft sind lokale Roundtrips über den tatsächlichen Cloud-Kern sowie Nextcloud-Protokollantworten in einer isolierten Testumgebung. Mac-Pakete für Apple Silicon und Intel sind verfügbar; S3 wird nicht angeboten.
 
 Weiter: [Verbindungen](Verbindungen) · [Lizenzen](Lizenzen) · [Fehlerbehebung](Fehlerbehebung)
+
+Ab Beta 23 lassen sich NFS-Profile aus der Speichersuche anlegen. Gemeinsame Server-/Exportadressen werden auf den tatsächlich vorhandenen Betriebssystem-Mount des jeweiligen Geräts abgebildet. Für Workspace-Dateien verbindet macOS eine bekannte SMB-Quelle vor dem Einlesen; Details unter [Arbeitsbereich auf NAS](Workspace-auf-NAS-und-Netzlaufwerk).
