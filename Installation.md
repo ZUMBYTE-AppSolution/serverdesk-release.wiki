@@ -7,11 +7,15 @@ Die aktuelle Ausgabe richtet sich an Windows 10/11, x64. App und RDP-Host enthal
 1. Die gewünschte Beta aus den [GitHub Releases](https://github.com/ZUMBYTE-AppSolution/serverdesk-release/releases) herunterladen.
 2. Für integrierte Updates die `Setup.exe` verwenden.
 3. Für eine portable Nutzung die `Portable.zip` vollständig entpacken und `Zumbyte - ServerDesk.exe` im Hauptordner starten. Die Unterordner `current` und `current/rdp` gehören zum Paket.
-4. Nach dem ersten Start erscheint das Changelog. Anschließend die beiden Dateibereiche auf die gewünschten Ordner einstellen.
+4. Beim ersten Start den Speicherort wählen oder einen vorhandenen geschützten Arbeitsbereich importieren. Für ein Dateipaar auf SMB/NFS **Sync-Import** verwenden. Danach den Arbeitsbereich mit seinem Masterpasswort öffnen und die beiden Dateibereiche einstellen.
 
 Die Windows-Pakete sind derzeit unsigniert. `SHA256SUMS.txt` enthält die Prüfsummen der Release-Dateien. Unter PowerShell lässt sich eine Datei mit `Get-FileHash -Algorithm SHA256 <Datei>` prüfen. Ein Hash aus derselben Downloadquelle ersetzt keine Herausgebersignatur.
 
 ## Konfiguration und Migration
+
+Ab Beta 22 erscheint vor dem Anlegen eines neuen Arbeitsbereichs eine Speicherortwahl. Ein bestehendes Masterkey-/Speicherpaar lässt sich direkt oder über **Sync-Import von SMB / NFS / Netzlaufwerk** übernehmen. Der Assistent bietet Netzwerksuche, Verbinden der Freigabe und die Auswahl beider Dateien. Vor der erfolgreichen Auswahl und Prüfung schreibt ServerDesk keinen leeren Ersatzarbeitsbereich in den gemeinsamen Speicher.
+
+Ist ein gespeicherter Arbeitsbereich beim Start nicht erreichbar, bleibt die App mit einer Wiederherstellungsansicht geöffnet: **Erneut prüfen**, **Netzlaufwerk verbinden / prüfen** oder **Masterkey und Speicher neu zuordnen**. Die Ladeansicht nennt Quelle und Status. Erst nach erfolgreichem Einlesen wird die Hauptansicht freigegeben. Siehe [Arbeitsbereich auf NAS und Netzlaufwerk](Workspace-auf-NAS-und-Netzlaufwerk).
 
 ServerDesk speichert seine Konfiguration unter `%LOCALAPPDATA%\Zumbyte\ServerDesk`. Beim ersten Start wird eine vorhandene `%LOCALAPPDATA%\Zumbyte\Explorer\workspaces.json` übernommen, sofern noch keine ServerDesk-Konfiguration existiert. Das Original bleibt erhalten. Beim ersten Start ab Beta 6 richtet die App einmalig für jeden Arbeitsbereich einen eigenen Masterkey ein. Bestehende lokale und portable Zugänge werden nach Passwortvergabe übernommen; die vorherige Konfiguration wird verschlüsselt gesichert.
 

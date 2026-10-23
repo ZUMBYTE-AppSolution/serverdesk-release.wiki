@@ -1,5 +1,11 @@
 # Tabs, Fenster und Arbeitsbereiche
 
+## Erster Start und bestehende Sync-Daten
+
+Ab Beta 22 wird vor dem Anlegen eines Arbeitsbereichs zwischen **Neuen Arbeitsbereich und Speicherort wählen**, **Vorhandenen Masterkey und Speicher importieren** und **Sync-Import von SMB / NFS / Netzlaufwerk** gewählt. Zum Übernehmen eines vorhandenen Stands immer dessen zwei Dateien importieren; die Einrichtung erzeugt zuvor keinen leeren Arbeitsbereich im gemeinsamen Speicher.
+
+Beim Start zeigt die App Quelle und Fortschritt der Prüfung. Die Hauptansicht wird erst nach erfolgreichem Einlesen freigegeben. Bei einem Ausfall bleibt ServerDesk geöffnet und bietet erneutes Prüfen, Verbinden der Freigabe und Neuzuordnen der vorhandenen Dateien an. Bis dahin bleiben Schreibzugriffe auf den gemeinsamen Speicher gesperrt. Siehe [NAS & Netzlaufwerk](Workspace-auf-NAS-und-Netzlaufwerk).
+
 ## Weitere vollständige App-Fenster
 
 Das Fenstersymbol oben rechts öffnet **Neues Fenster**. Dort lassen sich eigene Tabs und andere Verbindungen öffnen. Das zusätzliche Fenster verwendet zunächst denselben verschlüsselten Arbeitsbereichsspeicher, besitzt aber unabhängige Tab- und Ansichtsmodelle. Änderungen an gemeinsamen Verbindungen werden wie andere Speicheränderungen überwacht. Auto-Lock sperrt alle Fenster derselben App. Ein Update prüft offene Bearbeitungen und beendet alle zugehörigen Fenster.

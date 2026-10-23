@@ -26,7 +26,7 @@ Ein Arbeitsbereichs-Masterkey-/Speicherpaar kann in einem synchronisierten lokal
 
 ## Nextcloud und WebDAV
 
-**Bei Nextcloud anmelden** verwendet eine HTTPS-Serveradresse und Browser-Login V2. Anmeldung, 2FA oder SSO erfolgen bei der eigenen Nextcloud. Nach der Freigabe erhält ServerDesk ein widerrufbares App-Passwort und legt ein WebDAV-Profil an. Die Anmeldung läuft nach spätestens 20 Minuten ab; Abbrechen beendet die Abfrage. Anmelde- und Antwortadressen müssen zum angegebenen Server gehören.
+**Bei Nextcloud anmelden** verwendet eine HTTPS-Serveradresse und Browser-Login V2. Anmeldung, 2FA oder SSO erfolgen bei der eigenen Nextcloud. Nach der Freigabe erhält ServerDesk ein widerrufbares App-Passwort und legt ein WebDAV-Profil an. Der noch nicht abgeschlossene Browser-Anmeldevorgang wird nach spätestens 20 Minuten abgebrochen; das ist keine feste Laufzeit für das erteilte App-Passwort. Abbrechen beendet die Abfrage. Anmelde- und Antwortadressen müssen zum angegebenen Server gehören.
 
 Alternativ ein WebDAV-Profil mit HTTPS-DAV-Endpunkt, Benutzer und einem vom Anbieter vorgesehenen App-Passwort anlegen. Ein Browser-Link ist häufig kein DAV-Endpunkt. TLS-Zertifikatsprüfungen bleiben aktiv.
 
@@ -38,7 +38,11 @@ Die [Netzwerksuche und NAS-Anleitung](Workspace-auf-NAS-und-Netzlaufwerk) beschr
 
 ## Keep-alives und Anmeldehinweise
 
-Bei Cloudkonten Keep-alives und das gewünschte Intervall einstellen. Leichte Metadatenanfragen können eine ruhende Verbindung aktiv halten; bei Fehlern verlängert die App die Wiederholungsabstände. Eine vom Anbieter verlangte neue Anmeldung wird dadurch nicht umgangen.
+Ab Beta 22 sind zusätzliche Erreichbarkeitsprüfungen standardmäßig ausgeschaltet. HTTPS-Cloudzugriffe benötigen keinen regelmäßigen Heartbeat, um eine Netzwerkverbindung offen zu halten; Tokens werden bei tatsächlichen Anfragen erneuert, soweit der Anbieter dies unterstützt. Optional können geeignete Cloudkonten im Hintergrund geprüft werden. Vorübergehende Fehler werden protokolliert und mit längeren Abständen wiederholt; erst wiederholte Fehlschläge setzen den Status auf Fehler. Echte Anmeldefehler werden sofort angezeigt.
+
+**Nextcloud/WebDAV führt keine zusätzlichen Keep-alive-Anfragen mehr aus**, auch wenn eine ältere Version ein Intervall gespeichert hat. Jede normale Dateianfrage authentifiziert sich selbst. Eine vom Server mit **405 Method Not Allowed** abgewiesene zusätzliche Metadatenabfrage trennt die Verbindung damit nicht mehr scheinbar. **Erneut prüfen** verwendet die normale Ordnerabfrage.
+
+Hintergrundprüfungen können eine vom Anbieter verlangte Neuanmeldung nicht verhindern; insbesondere bleiben die Laufzeiten und Vertrauensfreigaben des direkten iCloud-Zugangs von Apple bestimmt.
 
 Fehler- und Anmeldehinweise erscheinen als Benachrichtigung und führen direkt zum betroffenen Konto. Wiederholte gleichartige Fehler erzeugen keine Meldungsflut. Keine app-spezifischen Apple-Passwörter für den direkten iCloud-Drive-Zugang verwenden.
 

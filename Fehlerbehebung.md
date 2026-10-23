@@ -1,5 +1,15 @@
 # Fehlerbehebung
 
+## Arbeitsbereich startet nicht oder synchronisiert auf einem anderen Gerät nicht
+
+In **Einstellungen → Arbeitsbereiche → NAS & Netzlaufwerk** auf beiden Geräten die tatsächlich verwendeten Masterkey-/Speicherpfade vergleichen. Ein gleicher Arbeitsbereichsname oder eine gleiche Kennung genügt nicht: Beide Geräte müssen dieselben Dateien auf derselben Freigabe lesen. Windows-Laufwerksbuchstaben und macOS-Pfade unter `/Volumes` dürfen verschieden sein. Eine lokale Cloud-Kopie wird nicht automatisch auf eine NAS-Freigabe umgestellt.
+
+Bei Startfehlern bleibt ab Beta 22 die Wiederherstellungsansicht geöffnet. Dort die Freigabe verbinden, die Quelle neu zuordnen oder erneut prüfen. Vor erfolgreichem Einlesen wird kein leerer Arbeitsbereich in den Sync-Speicher geschrieben. Fehler lassen sich direkt kopieren; nach erfolgreichem Start stehen weitere Sync- und Fehlermeldungen unter **Aktivitäten** bereit.
+
+## Nextcloud zeigt 405 bei einer Hintergrundprüfung
+
+Beta 22 entfernt die zusätzliche WebDAV-Keep-alive-Anfrage. Nextcloud authentifiziert gewöhnliche Dateianfragen jeweils neu; eine solche Sitzung benötigt keinen zusätzlichen Heartbeat. **Erneut prüfen** verwendet eine normale Ordnerabfrage. Bei einem echten Anmeldefehler die Anmeldung des betroffenen Kontos prüfen; ein 405 allein ist keine abgelaufene Anmeldung.
+
 ## Kopieren oder Einfügen tut nichts
 
 In die Dateiliste klicken und mindestens ein Element markieren. In einer Adress- oder Suchzeile bearbeiten `Strg+C/X/V` den Text. Nach dem Kopieren den Zielbereich aktivieren. Das Kontextmenü bietet dieselben Dateiaktionen. Bei Remote-Dateien kann zunächst ein Download nötig sein. Die Aktivitätsanzeige und etwaige Fehlerdialoge prüfen.

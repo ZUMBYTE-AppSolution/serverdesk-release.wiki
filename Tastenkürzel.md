@@ -29,3 +29,5 @@ Die Dateikürzel wirken in der aktiven Dateiliste. In Such- und Adressfeldern be
 | Strg+Alt+L / ⌘+Alt+L | Alle App-Fenster sofort sperren (QuickLock) |
 
 Tab-Kontextmenüs bieten Abkoppeln, Wechsel in den anderen Bereich und Schließen. Spalten-Kontextmenüs steuern Sichtbarkeit. Favoriten-Kontextmenüs ändern Name und Farbe. Unter macOS ersetzt **⌘** die **Strg**-Taste für Datei- und Editoraktionen. **⌘⌫** löscht lokale Dateien nach Rückfrage über den Papierkorb. Im Terminal kopiert ⌘C die Auswahl, während Ctrl+C den laufenden Befehl unterbricht.
+
+Bei fokussierter Remote-Sitzung werden deren Tastenkürzel an den entfernten Rechner weitergegeben. **Strg+Alt+Esc** gibt die Tastatur frei; QuickLock und der Vollbildwechsel bleiben lokal erreichbar. Betriebssystemweit reservierte Kombinationen gegebenenfalls über **Tastenkombination senden** auslösen.

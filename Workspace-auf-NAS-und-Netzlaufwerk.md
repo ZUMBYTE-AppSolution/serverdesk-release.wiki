@@ -4,6 +4,8 @@ Ab Beta 21 führt **Einstellungen → Arbeitsbereiche → NAS & Netzlaufwerk →
 
 ## Erstes Gerät einrichten
 
+Ab Beta 22 fragt der Erststart vor dem Anlegen eines Arbeitsbereichs nach dem gewünschten Speicher: neuer Arbeitsbereich mit Speicherort, Import eines vorhandenen Masterkey-/Speicherpaars oder **Sync-Import von SMB / NFS / Netzlaufwerk**. Der Sync-Import bietet Netzwerksuche und das Verbinden einer SMB-Freigabe über das Betriebssystem an. Danach die zwei vorhandenen Dateien auswählen und deren Masterpasswort eingeben. Das Öffnen oder Abbrechen des Assistenten erzeugt kein leeres Dateipaar.
+
 1. Auf dem NAS eine Freigabe mit einem Ordner wie `Zumbyte/Serverdesk` bereitstellen. Der verwendete Benutzer benötigt Lese-, Schreib-, Erstell- und Umbenennrechte. Der Server muss Dateisperren und atomare Umbenennungen unterstützen.
 2. Die Freigabe zuerst im Betriebssystem verbinden. Unter Windows im Explorer `\\NAS\Freigabe` öffnen oder ein Netzlaufwerk mit Wiederverbindung bei der Anmeldung einrichten. Unter macOS im Finder **Gehe zu → Mit Server verbinden** (`⌘K`) und `smb://NAS/Freigabe` verwenden. Die Anmeldung kann im jeweiligen System gespeichert werden.
 3. In ServerDesk den vorhandenen Arbeitsbereich entsperren. Im Assistenten **Auf Netzlaufwerk verlagern** wählen und den verbundenen Zielordner auswählen.
@@ -20,6 +22,10 @@ Die Pfade dürfen sich unterscheiden: Unter Windows etwa `Z:\Zumbyte\Serverdesk\
 
 Die SMB-Anmeldung erfolgt vor dem Entsperren des Workspace. Dessen Zugangstresor kann die Freigabe, auf der sein eigener Masterkey liegt, nicht selbstständig anmelden.
 
+Unter **Einstellungen → Arbeitsbereiche → NAS & Netzlaufwerk** zeigt ServerDesk ab Beta 22 die tatsächliche Zuordnung: SMB/NFS, Server/Freigabe, zugehörige Verbindung soweit vorhanden, beide auswähl- und kopierbaren Dateipfade, Überwachungsstatus sowie letzte erfolgreiche Prüfung und Übernahme. Eine als Verbindung gespeicherte Freigabe allein bedeutet noch nicht, dass der Arbeitsbereich dort gespeichert wird. Insbesondere sind eine lokale Nextcloud-Kopie und ein Dateipaar direkt auf dem NAS zwei unterschiedliche Quellen.
+
+SMB-Verbindungsprofile bleiben auch ohne eingebundene Freigabe unter **Verbindungen** und in deren Einstellungsverwaltung sichtbar. Geteilte SMB-Adressen verwenden `smb://Server/Freigabe`; Laufwerksbuchstaben und macOS-Mountpfade bleiben gerätespezifisch. Unter macOS verwendet eine neu aufzubauende Dateiverbindung den ausgewählten Tresorzugang oder die Sitzungsanmeldung. **Vorhandene Windows-Anmeldung verwenden** bezieht sich ausschließlich auf Windows. Bereits vom Betriebssystem eingebundene Freigaben werden wiederverwendet.
+
 ## Automatische Änderungen
 
 Ein zentraler Ereignisverteiler innerhalb der App ordnet Dateisystemsignale den betroffenen Arbeitsbereichen und Fenstern zu. Fenster mit demselben Dateipaar teilen sich eine Überwachung. Kurze Ereignisfolgen werden zusammengefasst; temporäre und fremde Dateien lösen keine Workspace-Aktualisierung aus.
@@ -31,6 +37,10 @@ Gültige Änderungen werden automatisch eingelesen: Profile kommen hinzu oder we
 ## Ausfälle, gleichzeitige Änderungen und Sicherungen
 
 Bei unterbrochener Freigabe bleibt der geladene Stand erhalten. ServerDesk wiederholt die Prüfung und verhindert ein ungesichertes Überschreiben. Nach Wiederherstellung der Verbindung werden gültige Änderungen weiter verarbeitet. Die Freigabe muss beim nächsten App-Start wieder erreichbar sein, damit der Workspace entsperrt werden kann.
+
+Ab Beta 22 bleibt die App bei Startfehlern mit einer Wiederherstellungsansicht geöffnet. **Erneut prüfen**, **Netzlaufwerk verbinden / prüfen** oder **Masterkey und Speicher neu zuordnen** verwenden. Die Ladeansicht nennt Status und Quelle. Bis das vorhandene Dateipaar vollständig geprüft und eingelesen ist, sind Änderungen am gemeinsamen Speicher gesperrt; ein fehlendes Laufwerk erzeugt keinen leeren Ersatzstand. Eine gespeicherte Gerätefreigabe wird durch einen vorübergehenden Netzausfall nicht gelöscht. Das Masterpasswort bleibt bei aktivierter Auto-Lock-Startprüfung erforderlich.
+
+Sync-Prüfungen, Übernahmen und Fehler erscheinen unter **Aktivitäten**. Meldungen auswählen und mit Strg+C beziehungsweise Cmd+C kopieren oder das Kontextmenü für ausgewählte beziehungsweise alle Meldungen verwenden. Zum Vergleich zwischen Geräten immer die hier angezeigten Quellen prüfen.
 
 Gleichzeitige Bearbeitungen können Konflikte erzeugen. Vor dem Speichern prüft ServerDesk den erwarteten Dateistand. Der Server muss die verwendeten Dateisperren tatsächlich durchsetzen; beliebige NAS- und NFS-Konfigurationen lassen sich dadurch nicht pauschal als konfliktfrei garantieren. Für die erste Einrichtung eine Profiländerung auf beiden Geräten ausprobieren und nacheinander bearbeiten.
 
@@ -49,6 +59,8 @@ Unter Windows nutzt das SMB-Verbindungsprofil den gewählten Tresorzugang oder e
 Windows erlaubt nicht für alle Freigaben desselben Servers gleichzeitig unterschiedliche Konten. Fehler **1219** weist auf einen solchen Konflikt hin. Den bereits angemeldeten Zugang verwenden oder die Anmeldung außerhalb von ServerDesk in Windows gezielt wechseln. ServerDesk trennt dafür keine vorhandenen Netzlaufwerke. Für einen auf dieser Freigabe liegenden Workspace muss die Betriebssystem-Anmeldung weiterhin schon vor dessen Entsperren bestehen.
 
 NFS wird als Dienst erkannt; Exportlisten werden nicht automatisch ausgelesen. Den benötigten Export im Betriebssystem einbinden und anschließend **Eingebundenen Ordner öffnen** wählen. Windows benötigt einen geeigneten NFS-Client; macOS besitzt NFS-Unterstützung. Für einen gemeinsamen Workspace über NFS zuvor Sperrverhalten, Zugriffsrechte und Umbenennen auf dem eigenen Server prüfen.
+
+NFS verwendet die Identität und Anmeldeart des Betriebssystem-Mounts, etwa passende UID/GID-Zuordnung oder Kerberos. Eine SMB-Passwortanmeldung wird nicht auf NFS übertragen. Server/Export und der jeweilige lokale Mountpfad werden in der Workspace-Zuordnung getrennt dargestellt und auf dem Gerät gespeichert.
 
 Weiter: [Arbeitsbereiche & Tabs](Arbeitsbereiche-und-Tabs) · [Zugangstresor](Zugangstresor) · [Cloud & Netzwerk](Cloud-und-Netzwerk)
 

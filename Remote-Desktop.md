@@ -14,7 +14,7 @@ Der Helfer liegt unter `rdp/Zumbyte.RdpHost.exe`. Die portable Ausgabe vollstän
 
 ## RDP unter macOS
 
-Ein nativer FreeRDP-Client stellt das Bild direkt im Tab dar. Tastatur, Maus und wählbare Textzwischenablage bleiben in dieser Oberfläche; dieselbe Sitzung kann abgekoppelt und wieder angedockt werden. Benutzer, Domäne und Passwort werden im Prozess an die native Bibliothek übergeben, ohne eine Passwort-Kommandozeile.
+Ein nativer FreeRDP-Client stellt das Bild direkt im Tab dar. Tastatur, Maus und wählbare Text- und Dateizwischenablage bleiben in dieser Oberfläche; dieselbe Sitzung kann abgekoppelt und wieder angedockt werden. Benutzer, Domäne und Passwort werden im Prozess an die native Bibliothek übergeben, ohne eine Passwort-Kommandozeile.
 
 ServerDesk prüft das Serverzertifikat gegen den SHA256-Abdruck im verschlüsselten Arbeitsbereich. Bei einer ersten Verbindung oder einem geänderten Zertifikat muss dessen Identität bestätigt werden. Das Speichern benötigt die manuelle Masterpasswort-Freigabe. NLA/TLS sind aktiviert; klassische unverschlüsselte RDP-Sicherheit ist deaktiviert. Laufwerke, Drucker und Smartcards werden nicht weitergereicht.
 
@@ -46,6 +46,35 @@ Im zweiten Dropdown eine Remote-Auflösung wählen: automatisch anhand der Fenst
 Die Server bestimmen die tatsächlich ausgehandelte Farbtiefe, Bildrate und Auflösung. Bildabfragen pro Sekunde sind keine Zusage der erreichbaren Bildrate. Über das Tastatursymbol lassen sich beispielsweise Strg+Alt+Entf oder Alt+Tab an die Remotesitzung senden. Im Nur-Ansehen-Modus ist das gesperrt.
 
 Die App merkt sich die Anzeigeeinstellungen des Tabs auch beim Abkoppeln. **Als Standard für diese Verbindung speichern** schreibt die Optionen nach Masterpasswort-Freigabe in den verschlüsselten Arbeitsbereich. Neue Tabs verwenden diesen Standard. Ohne gespeicherten Standard wird ein großer Desktop eingepasst.
+
+## Tastenkürzel und Zwischenablage
+
+In die Remotefläche klicken, um Maus und Tastatur an die Gegenstelle zu richten. RDP unter Windows übermittelt Windows-Tastenkombinationen auch im Fenstermodus. VNC fängt unterstützte Windows-Systemkombinationen für die fokussierte Sitzung ab. Auf dem Mac werden Cmd-Kombinationen vor den lokalen App-Menüs verarbeitet; RDP bildet übliche Cmd-Kombinationen auf Strg ab. Betriebssystemweit reservierte Kombinationen wie Strg+Alt+Entf oder macOS Cmd+Tab lassen sich nicht beliebig abfangen. Dafür die Aktion **Tastenkombination senden** verwenden, soweit angeboten.
+
+**Strg+Alt+Esc** gibt die Remote-Tastatur frei. **Strg+Alt+Eingabe** schaltet Vollbild um; **Strg+Alt+L** bleibt QuickLock. Beim Fokusverlust werden gehaltene Tasten freigegeben.
+
+Unter **Anzeige und Eingabe → Zwischenablage freigeben** ist die Weitergabe ausdrücklich wählbar. Danach erneut verbinden, damit alle Serverfunktionen ausgehandelt werden.
+
+| Sitzung | Text | Dateien |
+| --- | --- | --- |
+| RDP unter Windows | Microsoft-RDP-Zwischenablagekanal | Native Datei-Zwischenablage, wenn am Server erlaubt; keine zusätzliche Freigabe aller lokalen Laufwerke |
+| RDP unter macOS | Unicode-Text über den RDP-Kanal | Dateilisten und Dateiinhalte über den RDP-Kanal; vom Finder zur Sitzung kopieren, eingehende Dateien im ServerDesk-Dateibereich einfügen oder über das Downloadsymbol direkt in einem gewählten Zielordner speichern. Native virtuelle Dateien beim Einfügen im Finder werden nicht angeboten |
+| VNC | In beide Richtungen; Unicode bei ExtendedClipboard-Unterstützung, sonst der vom RFB-Standard unterstützte Latin-1-Text | Separater SFTP-/SMB-Zugang, wenn der Client die vorhandene VNC-Dateierweiterung nicht unterstützt; die Apple-Bildschirmfreigabe bietet keine standardisierte Datei-Zwischenablage |
+
+Die Textsynchronisierung erfolgt für die aktive, fokussierte Remotefläche. Remote-Dateipfade werden geprüft; vorhandene Zieldateien werden nicht still überschrieben. Beim Wechsel der kopierten Auswahl, Trennen oder Sperren darf eine alte Dateianfrage nicht weiter auf den Tresor zugreifen. Für größere Ordner und sichtbare Transfersteuerung den Explorer verwenden.
+
+## Fehlende Komponenten einrichten
+
+Das Zwischenablagesymbol oben in der Sitzung öffnet **Zwischenablage und Remote-Komponenten einrichten**.
+
+1. Einen SSH-Verwaltungszugang desselben Hosts auswählen oder anlegen. Host und Gruppen werden bei einem neuen Zugang vorbelegt.
+2. **Prüfen** erkennt das Zielsystem, vorhandene Komponenten und die Erreichbarkeit des SFTP-Subsystems. Diese Prüfung installiert nichts.
+3. Fehlen unterstützte Komponenten, erscheint eine passende Installationsaktion. Details, Befehle und Herstellerdokumentation sind einsehbar. Die Installation erfordert die Masterpasswort-Freigabe, eine Bestätigung für das Zielgerät und Administratorrechte dort. Unter Linux kann ein sudo-Passwort nur für diesen Installationsschritt eingegeben werden. Es wird über die verschlüsselte SSH-Standardeingabe übertragen, nicht gespeichert und nicht Bestandteil der Befehlszeile.
+4. Die App verwendet Windows-Komponenten über Windows Update beziehungsweise die Paketquellen von Debian/Ubuntu oder Fedora. Unter Linux können OpenSSH/SFTP und für RDP xrdp einschließlich Kanaldienst eingerichtet werden. Eine erfolgreiche Paketinstallation wird anschließend erneut geprüft. Serverrichtlinien werden nicht automatisch aufgehoben.
+5. Auf macOS gehört SSH/SFTP zum System. Die entfernte Anmeldung wird über **Systemeinstellungen → Allgemein → Freigaben** eingerichtet. Für die Apple-Bildschirmfreigabe wird kein fremder VNC-Server installiert.
+6. Ohne bestehenden Verwaltungszugang den Abschnitt **Ersteinrichtung ohne Verwaltungszugang** öffnen und die Anleitung einmal direkt auf dem Zielgerät ausführen. Eine fehlende Fernverwaltung kann nicht über eine unverbundene Sitzung installiert werden.
+
+**Dateien übertragen** öffnet einen passenden SFTP-/SMB-Zugang zum selben Host oder legt dessen Konfiguration vor. Die Einrichtung überträgt keine Kennwörter in Installationsbefehlen. Abbruch, fehlende Rechte und Paketfehler werden im Dialog und unter Aktivität angezeigt. Ein bereits gestarteter Paketmanager kann nach einer Unterbrechung auf dem Zielgerät weiterlaufen; vor einem erneuten Versuch nochmals prüfen.
 
 ## Anmeldedaten auswählen
 

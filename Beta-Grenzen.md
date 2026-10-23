@@ -7,6 +7,8 @@ Diese Liste grenzt vorhandene Funktionen von geplanten Erweiterungen ab. Sie ist
 | Windows | Native x64-Ausgabe mit selbst enthaltenen .NET-Laufzeiten |
 | macOS | Native App für Apple Silicon und Intel ab macOS 14; ab Beta 12 mit Developer ID signiert und Apple-notarisiert |
 | RDP | Microsoft-Steuerelement unter Windows, nativer FreeRDP-Client auf dem Mac; lokales TLS-RDP mit Bild/Eingaben geprüft, externe NLA-Serveranmeldung noch nicht beobachtet |
+| Remote-Zwischenablage | VNC-Text in beide Richtungen, Unicode bei unterstützter ExtendedClipboard-Erweiterung; VNC-Dateien separat über SFTP/SMB. RDP unter Windows mit Microsoft-Umleitung, auf macOS Text und Dateikanal; Remote-Dateien in ServerDesk einfügen oder Zielordner wählen, kein virtuelles Einfügen in den Finder |
+| Remote-Komponenten | Prüfung über bestehenden SSH-Verwaltungszugang; unterstützte Windows-/Linux-Komponenten nach Masterfreigabe und Zielbestätigung installieren. Ohne Verwaltungszugang Anleitung zur Ersteinrichtung; macOS verwendet die eingebaute entfernte Anmeldung. Die Installationsoberfläche wurde mit isolierter Befehlsausführung geprüft |
 | VNC | Lokale RFB-Prüfungen und Windows-Steuerung eines echten MacBooks mit ZRLE erprobt; Raw/ZRLE für 16 und 32 Bit, Cursorwahl, Vollbild und serverabhängige Monitorlayouts. SecureVNC optional unter Windows x64 |
 | Netzwerksuche | Aktive LAN-/WLAN-Adapter, lokale IPv4-Netze mit höchstens 1024 Adressen je Suche; RDP 3389, VNC 5900–5905 sowie gesonderte SMB-/NFS-Suche auf 445/2049; keine IPv6-, Internet- oder beliebigen Portscans |
 | Tabs | Explorer-/Verbindungstab pro Zusatzfenster; Editor bündelt mehrere Dateitabs im eigenen Fenster; untere Bereiche auch separat. Vorhandene Live-Ansichten bleiben erhalten |

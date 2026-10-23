@@ -5,6 +5,7 @@ ServerDesk ist ein nativer Dateimanager mit zwei Bereichen, Arbeitsbereichen, Ve
 ## Einstieg
 
 - [Installation und erster Start](Installation)
+- [Vorhandenen Arbeitsbereich vom NAS importieren und Startfehler beheben](Workspace-auf-NAS-und-Netzlaufwerk)
 - [Explorer, Dateiaktionen und Spalten](Explorer)
 - [Tabs, Fenster und Arbeitsbereiche](Arbeitsbereiche-und-Tabs)
 - [Tastenkürzel](Tastenkürzel)
@@ -15,7 +16,7 @@ ServerDesk ist ein nativer Dateimanager mit zwei Bereichen, Arbeitsbereichen, Ve
 - [RDP/VNC im LAN und WLAN finden](Netzwerksuche)
 - [SMB/NFS und gemeinsame Arbeitsbereiche auf NAS](Workspace-auf-NAS-und-Netzlaufwerk)
 - [Terminal, Transfers und Aktivität](Terminal-und-Transfers)
-- [Eingebettetes RDP und VNC](Remote-Desktop)
+- [RDP/VNC, Tastenkürzel, Zwischenablage und Remote-Komponenten](Remote-Desktop)
 - [Zugangstresor und Synchronisierung](Zugangstresor)
 - [Auto-Lock und App-PIN](Auto-Lock)
 - [Netzlaufwerke und Cloudspeicher](Cloud-und-Netzwerk)
